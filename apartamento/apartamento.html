@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<script>if(top===self&&!location.search)location.replace('./#apartamento')</script><meta name="robots" content="noindex,nofollow">
 <title>Nosso apartamento</title>
 <meta name="claude:search" content="Tour 3D do apartamento, vazio como na entrega. Dá para andar em primeira pessoa, ver a casa de bonecas sem teto, a vista de cima e um tour guiado, com fotos da visita e minimapa da planta. Tem links para as visões separadas da cozinha e do quarto planejados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,7 +90,7 @@ h1 small{display:block;font-weight:400;font-size:13px;opacity:.85}
 <body>
 <canvas id="c" aria-label="Apartamento em 3D"></canvas>
 <div id="load" class="ui">Montando o apartamento em 3D…</div>
-<div class="ui top"><nav aria-label="Ambientes"><a href="apartamento.html" aria-current="page">Apartamento</a><a href="cozinha.html">Cozinha</a><a href="quarto.html">Quarto</a></nav><h1 class="so-leitor">Apartamento em 3D</h1><span id="sub" hidden></span><div id="aps" hidden style="display:none"></div></div>
+<div class="ui top"><nav aria-label="Ambientes"><a href="geral.html">Visão geral</a><a href="apartamento.html" aria-current="page">Visão real</a><a href="cozinha.html">Cozinha</a><a href="quarto.html">Quarto</a></nav><h1 class="so-leitor">Apartamento em 3D</h1><span id="sub" hidden></span><div id="aps" hidden style="display:none"></div></div>
 <div class="ui here" id="here"><b id="hereName"></b><button id="photoBtn">Ver foto do ambiente</button></div>
 <div class="ui views" id="views">
   <button data-v="andar">Andar (1ª pessoa)</button>
@@ -595,7 +595,7 @@ function syncCfg(){$('cLeve').checked=!!CFG.leve;$('cInv').checked=!!(CFG.invX||
 $('cInv').onchange=e=>{CFG.invX=CFG.invY=e.target.checked?1:0;saveCfg();syncCfg()};
 $('cLeve').onchange=e=>{CFG.leve=e.target.checked?1:0;saveCfg();applyQ()};
 for(const [id,k] of [['cEdit','edit'],['cMini','mini']])$(id).onchange=e=>{CFG[k]=e.target.checked?1:0;saveCfg();syncCfg()};
-$('cfgBtn').onclick=()=>{$('cfg').classList.toggle('open');syncCfg()};$('fsBtn').onclick=telaCheia;$('miniTg').onclick=()=>{CFG.mini=CFG.mini?0:1;saveCfg();syncCfg()};
+$('cfgBtn').onclick=()=>{$('cfg').classList.toggle('open');syncCfg()};$('fsBtn').onclick=telaCheia;{let d=document;try{if(parent.document)d=parent.document}catch(e){}const t=()=>{$('fsBtn').textContent=d.fullscreenElement?'Sair da tela cheia':'Tela cheia'};d.addEventListener('fullscreenchange',t);addEventListener('pagehide',()=>d.removeEventListener('fullscreenchange',t));t()}$('miniTg').onclick=()=>{CFG.mini=CFG.mini?0:1;saveCfg();syncCfg()};
 const rebuild=()=>{saveCfg();const p0={...P},y0=yaw,v0=view,f0=topFocus;build();P=p0;yaw=y0;setView(v0==='tour'?'andar':v0);topFocus=f0;markRooms();syncCfg()};
 $('cRest').onclick=()=>{delete REM[ap];rebuild()};$('cUndo').onclick=()=>{const l=REM[ap];if(l&&l.length){l.pop();rebuild()}};
 $('cDoors').onclick=()=>{for(const d of doors)d.goal=1};$('cClose').onclick=()=>{$('cfg').classList.remove('open');syncCfg()};

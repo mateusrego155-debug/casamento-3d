@@ -14,7 +14,7 @@ cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc},   // fendi da foto 
   {id:'lava',n:'Lava e seca',vista:'janela',v:[['chao','No chão','No chão sobra a bancada embaixo da janela: mais 70 × 100 cm de apoio ao lado da pia.'],['alta','Elevada','Base de 40 cm com gavetão para roupa suja. A porta fica na altura da cintura, mas some parte da bancada e a máquina cobre uns 15 cm da parte de baixo da janela.']]},
   {id:'pia',n:'Na mureta',vista:'pia',v:[['gavetao','Gavetões','Três gavetões de 60 cm para panelas, potes e pratos.'],['louca','Lava-louças','Nicho para lava-louças de 8 serviços (referência: 55 × 60,4 × 52,3 cm). Os gavetões saem.']]}],
  caminho:c=>c.ordem==='linha'?[[240,97,100,'1 · geladeira'],[172,60,96,'2 · pia'],[117,60,96,'3 · fogão']]:[[240,97,100,'1 · geladeira'],[110,165,96,'2 · pia'],[147,60,96,'3 · fogão']],
- vistas:[['geral','Visão geral',[262,455,300],[130,95,95]],['dentro','Por dentro',[236,330,162],[128,70,112],'',66],['parede','Parede principal',[160,455,150],[155,40,122],'s'],['janela','Janela e lavanderia',[262,140,172],[30,112,92],'',66],['pia','Mureta',[140,-165,190],[130,190,75],'n'],['cima','De cima',[146,118,590],[146,117,0]]],
+ vistas:[['geral','Cozinha toda',[262,455,300],[130,95,95]],['dentro','Por dentro',[236,330,162],[128,70,112],'',66],['parede','Parede principal',[160,455,150],[155,40,122],'s'],['janela','Janela e lavanderia',[262,140,172],[30,112,92],'',66],['pia','Mureta',[140,-165,190],[130,190,75],'n'],['cima','De cima',[146,118,590],[146,117,0]]],
  cotas:c=>{const L=c.ordem==='linha',q=(x,y,t)=>[[x,76,94],[y,76,94],t],r=[q(29,72,'43'),...(L?[q(72,87,'15'),q(87,147,'60'),q(147,197,'50')]:[q(72,117,'45'),q(117,177,'60'),q(177,197,'20')]),[[200,98,94],[280,98,94],'nicho 80'],
    [[150,72,2],[150,158,2],'passagem 86'],[[82,218,112],[200,218,112],L?'bancada 120':'pia 120'],[[200,222,2],[280,222,2],'entrada 80'],[[10,104,c.lava==='alta'?130:94],[10,160,c.lava==='alta'?130:94],'máquina 60'],[[198,72,0],[198,72,90],'90'],[[198,50,90],[198,50,145],'55'],[[198,50,145],[198,50,249],'104']];return r},
  monta(c){
@@ -23,6 +23,8 @@ cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc},   // fendi da foto 
   parede([0,1],[[0,0,290,10,0,HT]]);parede([-1,0],[[280,0,290,222,0,HT]]);
   parede([1,0],[[0,10,10,98,0,HT],[0,98,10,198,0,110],[0,98,10,198,220,HT],[0,198,10,225,0,HT],[10,10,29,65,0,HT],[3,98,6,198,110,196,C.fosco],[2,98,8,101,110,220,C.alu],[2,195,8,198,110,220,C.alu],[2,146,8,150,110,196,C.alu],[2,98,8,198,110,113,C.alu],...[197,202,207,212,217].map(z=>[2,98,8,198,z,z+2,C.alu])]);
   parede([0,-1],[[10,198,80,225,0,HT]]);
+ this.moveis(c)},
+ moveis(c){
   W(LADO.s,80,215,200,225,0,108,C.mureta);W(LADO.s,80,212,206,236,108,111,C.pedra);
 
   /* parede principal, da esquerda para a direita */
@@ -73,15 +75,37 @@ cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc},   // fendi da foto 
  }},
 
 quarto:{dica:'Rascunho: as medidas do quarto são as da planta, mas os móveis ainda são provisórios.',centro:[440,135,80],
- vistas:[['geral','Visão geral',[440,560,330],[440,120,70]],['dentro','Por dentro',[352,262,162],[500,90,80],'',72],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['cima','De cima',[441,148,620],[441,147,0]]],
+ vistas:[['geral','Quarto todo',[440,560,330],[440,120,70]],['dentro','Por dentro',[352,262,162],[500,90,80],'',72],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['cima','De cima',[441,148,620],[441,147,0]]],
  cotas:()=>[[[290,262,2],[590,262,2],'300'],[[586,10,2],[586,255,2],'245'],[[345,175,2],[404,175,2],'59'],[[300,290,2],[370,290,2],'porta 70']],
  monta(){
   W(root,290,10,590,255,-2,0,C.lam);W(root,290,255,380,295,-2,0,C.lam);
   parede([0,1],[[280,0,600,10,0,HT]]);parede([1,0],[[280,10,290,294,0,HT]]);parede([0,-1],[[380,255,600,265,0,HT],[370,265,380,294,0,HT],[290,285,300,294,0,HT],[300,285,370,294,211,HT]]);
   parede([-1,0],[[590,10,600,100,0,HT],[590,100,600,220,0,105],[590,100,600,220,215,HT],[590,220,600,265,0,HT],[594,100,596,220,105,215,C.fosco],[592,158,598,162,105,215,C.alu],[592,100,598,220,105,108,C.alu]]);
+  this.moveis()},
+ moveis(){
   modulo(root,{n:'Guarda-roupa até o teto',dir:'w',b:[290,12,345,172],z:[0,A2],m:C.claro,uso:'Provisório: 4 portas, 2 gavetões e maleiro.',prat:[48,A1],f:[G('Gavetão esquerdo',0,8,80,40,'roupa',{bh:26}),G('Gavetão direito',80,8,80,40,'roupa',{bh:26}),...[0,1,2,3].map(i=>P('Porta '+(i+1),i*40,48,40,A1-48,'roupa',i%2?'d':'e',{alto:40,ang:1.55})),BA('Maleiro esquerdo',0,A1,80,A2-A1,'roupa'),BA('Maleiro direito',80,A1,80,A2-A1,'roupa')]});
   modulo(root,{n:'Cama com baú',dir:'n',b:[404,14,542,202],z:[0,32],uso:'Provisório: casal padrão, 138 × 188 cm.',f:[G('Gavetão esquerdo',0,2,69,29,'roupa',{curso:40,bh:20}),G('Gavetão direito',69,2,69,29,'roupa',{curso:40,bh:20})]});
   W(root,404,14,542,202,32,55,C.branco);W(root,403,80,543,203,40,57,C.tecido);W(root,410,20,470,55,55,66,C.claro);W(root,476,20,536,55,55,66,C.claro);W(root,404,10,590,14,0,110,C.wood);
   for(const x of[545])modulo(root,{n:'Mesa de cabeceira',dir:'n',b:[x,14,x+44,52],z:[28,58],uso:'Provisório, suspensa.',f:[G('Gaveta',0,1,44,28,'pote',{bh:12})]});
  }}};
 function w0(t,w){return(t-w)/2}
+
+/* projeto inteiro: casca do 403 + os mesmos móveis das páginas de cozinha e quarto */
+AMB.geral={dica:'O projeto inteiro. Arraste para girar, role para chegar perto e clique nas portas e gavetas.',centro:[300,322,60],sombra:4.8,esc:2,
+ opcoes:AMB.cozinha.opcoes.map(o=>({...o,vista:'cozinha'})),caminho:AMB.cozinha.caminho,
+ vistas:[['geral','Projeto todo',[300,735,1010],[300,332,75]],['cozinha','Cozinha',[215,400,330],[135,95,80],'',58],['sala','Sala',[190,790,560],[150,420,30],'',56],['quarto1','Quarto 1',[430,300,560],[440,128,30],'',50],['banho','Banheiro',[488,420,560],[489,322,40],'',40],['quarto2','Quarto 2',[440,760,520],[440,505,20],'',50],['cima','De cima',[300,324,1330],[300,323,0]]],
+ cotas:()=>[[[14,420,3],[278,420,3],'270'],[[240,226,3],[240,634,3],'410'],[[12,140,3],[278,140,3],'270'],[[292,240,3],[588,240,3],'300'],[[574,12,3],[574,254,3],'245'],[[392,372,3],[588,372,3],'200'],[[292,600,3],[588,600,3],'300'],[[310,397,3],[310,634,3],'240']],
+ monta(c){
+  W(root,5,5,595,640,-3,-.1,C.lam);W(root,10,10,280,222,-.1,.1,C.piso);W(root,390,265,590,385,-.1,.1,C.piso);
+  for(let x=70;x<280;x+=60)W(root,x,10,x+.5,222,.1,.2,C.linha);for(let y=70;y<222;y+=60)W(root,10,y,280,y+.5,.1,.2,C.linha);
+  const jan=(x,y1,y2,a,b)=>[[x+3,y1,x+6,y2,a,b,C.fosco],[x+2,y1,x+8,y1+3,a,b,C.alu],[x+2,y2-3,x+8,y2,a,b,C.alu],[x+2,(y1+y2)/2-2,x+8,(y1+y2)/2+2,a,b,C.alu],[x+2,y1,x+8,y2,a,a+3,C.alu],[x+2,y1,x+8,y2,b-3,b,C.alu]],
+   vao=(x,y1,y2,a,b)=>[[x,y1,x+10,y2,0,a],[x,y1,x+10,y2,b,HT],...jan(x,y1,y2,a,b)];
+  parede([0,1],[[0,0,600,10,0,HT]]);parede([0,-1],[[0,635,600,645,0,HT]]);
+  parede([1,0],[[0,10,10,98,0,HT],...vao(0,98,198,110,220),[0,198,10,230,0,HT],...vao(0,230,320,8,220),[0,320,10,544,0,HT],[0,544,10,624,211,HT],[3,544,7,624,0,211,C.porta],[0,624,10,635,0,HT],[10,10,29,65,0,HT],[10,198,80,225,0,HT]]);
+  parede([-1,0],[[590,10,600,100,0,HT],...vao(590,100,220,105,215),[590,220,600,294,0,HT],...vao(590,294,375,150,220),[590,375,600,455,0,HT],...vao(590,455,574,105,215),[590,574,600,635,0,HT]]);
+  for(const r of[[280,10,290,294],[290,285,300,294],[370,285,380,294],[380,255,590,265],[380,265,390,314],[380,375,390,385],[370,385,590,395],[290,385,300,395],[280,385,290,635],[520,265,590,285]])W(root,...r,0,HT,C.parede);
+  for(const r of[[300,285,370,294],[300,385,370,395],[380,314,390,375]])W(root,...r,211,HT,C.parede);
+  for(const[x,y,a,b]of[[300,219,4,66],[300,395,4,66]])W(root,x,y,x+a,y+b,0,209,C.porta);W(root,390,371,446,375,0,209,C.porta);   // portas internas abertas
+  W(root,391,266,453,312,80,84,C.branco);W(root,401,276,443,304,84,84.4,C.dentro);Y(root,2.4,22,422,84,270,C.inox);                 // louças da construtora
+  W(root,474,265,508,283,38,76,C.branco);Y(root,36,38,491,0,306,C.branco);Y(root,38,3,491,38,306,C.dentro);W(root,517,265,520,385,0,2,C.rodape);W(root,546,290,564,308,202,204,C.inox);
+  const orig={...C};pinta(AMB.cozinha.cores);AMB.cozinha.moveis(c);Object.assign(C,orig);AMB.quarto.moveis()}};
