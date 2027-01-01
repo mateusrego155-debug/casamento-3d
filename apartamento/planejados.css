@@ -14,7 +14,7 @@ aside{position:fixed;z-index:3;right:0;top:0;bottom:0;width:min(var(--p),88vw);b
 h2{font-size:16px;margin:20px 0 8px}h2:first-of-type{margin-top:8px}p{margin:0 0 10px}.mut{color:var(--mut);font-size:13.5px}
 .op{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}.op button{border-radius:12px;white-space:normal;line-height:1.2}
 .mod{border-top:1px solid var(--ln);padding:11px 0}.mod b{display:flex;justify-content:space-between;gap:10px}.mod b span{color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}.mod p{font-size:13.5px;color:var(--mut);margin:3px 0 7px}
-.mod div{display:flex;flex-wrap:wrap;gap:5px}.mod button{font-size:13px;font-weight:600;min-height:36px;padding:6px 11px;border-radius:9px;white-space:normal}.mod.on{background:linear-gradient(90deg,#1fd39a2e,transparent)}
+.mod div{display:flex;flex-wrap:wrap;gap:5px}.mod button{font-size:13px;font-weight:600;min-height:36px;padding:6px 11px;border-radius:9px;white-space:normal}.mod button small{display:block;font-weight:500;font-size:12px;opacity:.8}.mod.on{background:linear-gradient(90deg,#1fd39a2e,transparent)}
 ul{margin:0;padding-left:18px}li{margin-bottom:7px}
 @media(max-height:520px){.bar{padding:6px 8px;gap:4px}.bar button,nav a{min-height:36px;padding:7px 12px;font-size:13px}#dica{bottom:50px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){aside,#dica{transition:none}}

@@ -8,7 +8,7 @@ function cuba(l,x1,y1,x2,y2,f,m){W(LADO[l],x1,y1,x2,y2,f,f+1,m);for(const r of[[
 function torneira(l,x,y,dz){Y(LADO[l],2.4,28,x,TP,y,C.inox);W(LADO[l],x-1,Math.min(y,y+dz),x+1,Math.max(y,y+dz),TP+27,TP+29,C.inox);Y(LADO[l],2,4,x,TP+23.5,y+dz,C.inox)}
 
 const AMB={
-cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc,pedra:()=>marmore()},   // fendi da foto de referência: portas, gavetas e painéis; puxador em alumínio
+cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc,pedra:()=>pedraPreta()},   // fendi da foto de referência: portas, gavetas e painéis; puxador em alumínio
  dica:'Clique em qualquer porta ou gaveta para abrir. Arraste para girar. Em Opções dá para comparar as versões.',centro:[145,115,90],
  opcoes:[{id:'ordem',n:'Ordem dos equipamentos',vista:'parede',v:[['mureta','Pia na mureta','Pia onde a construtora deixou, de costas para o fogão. Não mexe no encanamento. Da geladeira à pia e da pia ao fogão dá uns 2,3 m, com uma meia-volta no meio.'],['linha','Geladeira → pia → fogão','Tudo na mesma parede, na ordem de uso: tira, lava e cozinha. Dá uns 1,3 m, sem se virar, e o fogão fica a 60 cm da geladeira. Em troca, a pia muda de lugar e precisa de encanador. A mureta vira bancada livre.']]},
   {id:'lava',n:'Lava e seca',vista:'janela',v:[['chao','No chão','No chão sobra a bancada embaixo da janela: mais 70 × 100 cm de apoio ao lado da pia.'],['alta','Elevada','Base de 40 cm com gavetão para roupa suja. A porta fica na altura da cintura, mas some parte da bancada e a máquina cobre uns 15 cm da parte de baixo da janela.']]},
@@ -75,14 +75,18 @@ cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc,pedra:()=>marmore()},
  }},
 
 quarto:{dica:'Rascunho: as medidas do quarto são as da planta, mas os móveis ainda são provisórios.',centro:[440,135,80],
- vistas:[['geral','Quarto todo',[440,560,330],[440,120,70]],['dentro','Por dentro',[352,262,162],[500,90,80],'',72],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['cima','De cima',[441,148,620],[441,147,0]]],
- cotas:()=>[[[290,262,2],[590,262,2],'300'],[[586,10,2],[586,255,2],'245'],[[345,175,2],[404,175,2],'59'],[[300,290,2],[370,290,2],'porta 70']],
- monta(){
+ opcoes:[{id:'proj',n:'Projetor',v:[['on','Ligado','Mostra a imagem na parede em frente à cama, com uns 180 cm de largura (perto de 80 polegadas).'],['off','Desligado','Só a base com o projetor em cima.']]}],
+ vistas:[['geral','Quarto todo',[440,560,330],[440,120,70]],['dentro','Por dentro',[352,262,162],[500,90,80],'',72],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['tela','Da cama',[473,48,112],[480,255,138],'',74],['cima','De cima',[441,148,620],[441,147,0]]],
+ cotas:()=>[[[290,262,2],[590,262,2],'300'],[[586,10,2],[586,255,2],'245'],[[345,175,2],[404,175,2],'59'],[[300,290,2],[370,290,2],'porta 70'],[[480,32,190],[480,254,190],'222 até a parede'],[[390,254,92],[570,254,92],'imagem 180'],[[520,14,0],[520,14,178],'178']],
+ monta(c){
   W(root,290,10,590,255,-2,0,C.lam);W(root,290,255,380,295,-2,0,C.lam);
   parede([0,1],[[280,0,600,10,0,HT]]);parede([1,0],[[280,10,290,294,0,HT]]);parede([0,-1],[[380,255,600,265,0,HT],[370,265,380,294,0,HT],[290,285,300,294,0,HT],[300,285,370,294,211,HT]]);
   parede([-1,0],[[590,10,600,100,0,HT],[590,100,600,220,0,105],[590,100,600,220,215,HT],[590,220,600,265,0,HT],[594,100,596,220,105,215,C.fosco],[592,158,598,162,105,215,C.alu],[592,100,598,220,105,108,C.alu]]);
-  this.moveis()},
- moveis(){
+  this.moveis(c)},
+ moveis(c={}){
+  modulo(root,{n:'Base do projetor',dir:'n',b:[460,10,500,38],z:[178,181],vazio:1,uso:'Prateleira acima da cabeceira, apontada para a parede em frente à cama. Precisa de uma tomada ali em cima.',f:[],
+   extra(g){B(g,40,3,28,0,0,0,C.wood);B(g,14,11,14,13,3.5,5,C.branco);B(g,10,7,1,15,5.5,19,C.preto);Y(g,5,1.2,20,9,20,C.vidro).rotation.x=Math.PI/2}});
+  if(c.proj==='on')projeta([480,32,187],[480,148],180,255);
   modulo(root,{n:'Guarda-roupa até o teto',dir:'w',b:[290,12,345,172],z:[0,A2],m:C.claro,uso:'Provisório: 4 portas, 2 gavetões e maleiro.',prat:[48,A1],f:[G('Gavetão esquerdo',0,8,80,40,'roupa',{bh:26}),G('Gavetão direito',80,8,80,40,'roupa',{bh:26}),...[0,1,2,3].map(i=>P('Porta '+(i+1),i*40,48,40,A1-48,'roupa',i%2?'d':'e',{alto:40,ang:1.55})),BA('Maleiro esquerdo',0,A1,80,A2-A1,'roupa'),BA('Maleiro direito',80,A1,80,A2-A1,'roupa')]});
   modulo(root,{n:'Cama com baú',dir:'n',b:[404,14,542,202],z:[0,32],uso:'Provisório: casal padrão, 138 × 188 cm.',f:[G('Gavetão esquerdo',0,2,69,29,'roupa',{curso:40,bh:20}),G('Gavetão direito',69,2,69,29,'roupa',{curso:40,bh:20})]});
   W(root,404,14,542,202,32,55,C.branco);W(root,403,80,543,203,40,57,C.tecido);W(root,410,20,470,55,55,66,C.claro);W(root,476,20,536,55,55,66,C.claro);W(root,404,10,590,14,0,110,C.wood);
