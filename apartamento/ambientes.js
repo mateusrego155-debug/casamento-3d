@@ -8,7 +8,7 @@ function cuba(l,x1,y1,x2,y2,f,m){W(LADO[l],x1,y1,x2,y2,f,f+1,m);for(const r of[[
 function torneira(l,x,y,dz){Y(LADO[l],2.4,28,x,TP,y,C.inox);W(LADO[l],x-1,Math.min(y,y+dz),x+1,Math.max(y,y+dz),TP+27,TP+29,C.inox);Y(LADO[l],2,4,x,TP+23.5,y+dz,C.inox)}
 
 const AMB={
-cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc},   // fendi da foto de referência: portas, gavetas e painéis; puxador em alumínio
+cozinha:{cores:{wood:0x938b87,claro:0x938b87,alca:0xc4c1bc,pedra:()=>marmore()},   // fendi da foto de referência: portas, gavetas e painéis; puxador em alumínio
  dica:'Clique em qualquer porta ou gaveta para abrir. Arraste para girar. Em Opções dá para comparar as versões.',centro:[145,115,90],
  opcoes:[{id:'ordem',n:'Ordem dos equipamentos',vista:'parede',v:[['mureta','Pia na mureta','Pia onde a construtora deixou, de costas para o fogão. Não mexe no encanamento. Da geladeira à pia e da pia ao fogão dá uns 2,3 m, com uma meia-volta no meio.'],['linha','Geladeira → pia → fogão','Tudo na mesma parede, na ordem de uso: tira, lava e cozinha. Dá uns 1,3 m, sem se virar, e o fogão fica a 60 cm da geladeira. Em troca, a pia muda de lugar e precisa de encanador. A mureta vira bancada livre.']]},
   {id:'lava',n:'Lava e seca',vista:'janela',v:[['chao','No chão','No chão sobra a bancada embaixo da janela: mais 70 × 100 cm de apoio ao lado da pia.'],['alta','Elevada','Base de 40 cm com gavetão para roupa suja. A porta fica na altura da cintura, mas some parte da bancada e a máquina cobre uns 15 cm da parte de baixo da janela.']]},

@@ -9,13 +9,19 @@ const C={wood:mat(0xc79a6b,{map:grain}),claro:mat(0xb4c3b6),porta:mat(0xb0714a),
   verde:mat(0x4f9d76),amar:mat(0xe3b341),verm:mat(0xc8553d),azul:mat(0x3f7fae),rodape:mat(0x8a8f92)};
 // laminado: réguas de 19 × 120 cm; a textura repete a cada 240 × 152 cm
 {const c=document.createElement('canvas');c.width=960;c.height=608;const x=c.getContext('2d');for(let l=0;l<8;l++)for(let k=-1;k<3;k++){const X=k*480+(l*175)%480,v=(l*37+k*53)%17-8;x.fillStyle=`rgb(${150+v},${104+v},${86+v})`;x.fillRect(X,l*76,480,76);x.fillStyle='#5d3d31';x.fillRect(X,l*76,2,76);x.fillRect(X,l*76,480,1);for(let g=0;g<14;g++){x.fillStyle=`rgba(70,36,24,${.03+.05*((g*7+l)%3)})`;x.fillRect(X,l*76+(g*31+k*11)%74,480,1)}}
-const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;C.lam.map=t;t.encoding=T.sRGBEncoding}
-const pinta=c=>{for(const k in c||{}){C[k]=mat(c[k]);C[k].color.convertSRGBToLinear()}};
+const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;C.lam.map=t;C.lam.userData.cm=[240,152];t.encoding=T.sRGBEncoding}
+const pinta=c=>{for(const k in c||{})if(typeof c[k]==='function')C[k]=c[k]();else{C[k]=mat(c[k]);C[k].color.convertSRGBToLinear()}};
+/* mármore preto provisório, com veios claros; para usar uma foto: new T.TextureLoader().load('img/marmore.jpg',NR) no lugar do canvas */
+let MARM=null;function marmore(){if(!MARM){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');x.fillStyle='#0e0e10';x.fillRect(0,0,1024,1024);
+  for(let i=0;i<60;i++){const X=r()*1024,Y=r()*1024,q=60+r()*170,g=x.createRadialGradient(X,Y,0,X,Y,q);g.addColorStop(0,`rgba(96,98,104,${.05+r()*.07})`);g.addColorStop(1,'rgba(96,98,104,0)');x.fillStyle=g;x.fillRect(0,0,1024,1024)}
+  const veio=(X,Y,a,n,l,o)=>{x.lineCap='round';for(let i=0;i<n;i++){const A=a+(r()-.5)*1.1,X2=X+Math.cos(A)*16,Y2=Y+Math.sin(A)*16;x.strokeStyle=`rgba(232,230,224,${o*(.35+r()*.65)})`;x.lineWidth=l*(.35+r());for(const dx of[-1024,0,1024])for(const dy of[-1024,0,1024]){x.beginPath();x.moveTo(X+dx,Y+dy);x.lineTo(X2+dx,Y2+dy);x.stroke()}if(l>1&&r()<.07)veio(X2,Y2,a+(r()<.5?-.8:.8),6+r()*14,l*.45,o*.75);X=X2;Y=Y2;a+=(r()-.5)*.16}};
+  for(let i=0;i<9;i++)veio(r()*1024,r()*1024,.55+r()*.5,26+r()*40,1.6+r()*2.2,.75);for(let i=0;i<16;i++)veio(r()*1024,r()*1024,r()*6.3,10+r()*22,.8,.4);
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.encoding=T.sRGBEncoding;MARM=new T.MeshPhongMaterial({map:t,specular:0x3a3a3c,shininess:70});MARM.userData.cm=[110,110]}return MARM}
 const UB=new T.BoxGeometry(1,1,1),UC=new T.CylinderGeometry(.5,.5,1,24);
 const put=(p,g,m,w,h,d,x,y,z)=>{const o=new T.Mesh(g,m);o.scale.set(w,h,d);o.position.set(x+w/2,y+h/2,z+d/2);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const B=(p,w,h,d,x,y,z,m)=>put(p,UB,m,w,h,d,x,y,z);           // caixa pelo canto mínimo
 const Y=(p,dm,h,x,y,z,m)=>put(p,UC,m,dm,h,dm,x-dm/2,y,z-dm/2); // cilindro em pé pelo centro
-const W=(p,x1,y1,x2,y2,z0,z1,m)=>{const o=B(p,x2-x1,z1-z0,y2-y1,x1,z0,y1,m);if(m===C.lam){o.geometry=UB.clone();const u=o.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*(x2-x1)/240,u.getY(i)*(y2-y1)/152)}return o}; // caixa em coordenadas da planta
+const W=(p,x1,y1,x2,y2,z0,z1,m)=>{const o=B(p,x2-x1,z1-z0,y2-y1,x1,z0,y1,m);const t=m.userData.cm;if(t){o.geometry=UB.clone();const u=o.geometry.attributes.uv,w=x2-x1,d=y2-y1,h=z1-z0;for(let i=0;i<24;i++){const f=i>>2;u.setXY(i,(u.getX(i)*(f<2?d:w)+(f<2?y1:x1))/t[0],(u.getY(i)*(f===2||f===3?d:h)-(f===2||f===3?y2:0))/t[1])}}return o}; // userData.cm = tamanho real de uma repetição da textura // caixa em coordenadas da planta
 
 /* o que vai dentro: só volumes, para dar noção de escala */
 function guarda(p,k,w,h,d){const g=new T.Group();p.add(g);const R=[C.branco,C.areia,C.tecido,C.verde,C.amar,C.verm];
