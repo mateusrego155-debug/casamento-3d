@@ -5,7 +5,7 @@ const HT=250,LS='ap-plan-';
 const T=THREE,mat=(c,o={})=>new T.MeshLambertMaterial({color:c,...o});
 const grain=(()=>{const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,256);for(let i=0;i<70;i++){x.fillStyle=`rgba(90,50,20,${Math.random()*.16})`;x.fillRect(Math.random()*128,0,1+Math.random()*2,256)}return new T.CanvasTexture(c)})();
 const C={wood:mat(0xc79a6b,{map:grain}),claro:mat(0xb4c3b6),casco:mat(0xeceae4),pedra:mat(0xc9c6c0),parede:mat(0xe9e6df),mureta:mat(0xe2ded5),piso:mat(0xb9c2c6),linha:mat(0x98a3a8),lam:mat(0x8f6452),inox:mat(0xb9bdc1),
-  preto:mat(0x22262a),vidro:mat(0x1b2328,{transparent:true,opacity:.8}),branco:mat(0xffffff),puxa:mat(0x3b3f42),dentro:mat(0xe9edf0),fosco:mat(0xeaf2f4,{transparent:true,opacity:.6}),alu:mat(0xdfe3e5),tecido:mat(0x8fa9bd),areia:mat(0xd8c7ae),
+  preto:mat(0x22262a),vidro:mat(0x1b2328,{transparent:true,opacity:.8}),branco:mat(0xffffff),puxa:mat(0x3b3f42),alca:mat(0x3b3f42),dentro:mat(0xe9edf0),fosco:mat(0xeaf2f4,{transparent:true,opacity:.6}),alu:mat(0xdfe3e5),tecido:mat(0x8fa9bd),areia:mat(0xd8c7ae),
   verde:mat(0x4f9d76),amar:mat(0xe3b341),verm:mat(0xc8553d),azul:mat(0x3f7fae),rodape:mat(0x8a8f92)};
 const UB=new T.BoxGeometry(1,1,1),UC=new T.CylinderGeometry(.5,.5,1,24);
 const put=(p,g,m,w,h,d,x,y,z)=>{const o=new T.Mesh(g,m);o.scale.set(w,h,d);o.position.set(x+w/2,y+h/2,z+d/2);o.castShadow=o.receiveShadow=true;p.add(o);return o};
@@ -42,7 +42,7 @@ function frente(M,a){const{g,d}=M,q=.2,w=a.w-2*q,h=a.h-2*q,x=a.x+q,y=a.y+q,esp=a
   if(a.t==='vigia'){v.position.set(x,y+h/2,d-1);const r=new T.Mesh(new T.TorusGeometry(w/2-3,3,10,36),C.inox);r.position.set(w/2,0,2);const gl=new T.Mesh(new T.SphereGeometry(w/2-4,24,12,0,Math.PI*2,0,Math.PI/2),C.vidro);gl.rotation.x=Math.PI/2;gl.scale.y=.35;gl.position.set(w/2,0,1);v.add(r,gl)}
   else{B(v,w,h,esp,ox,oy,0,m);
     if(a.visor)B(v,w-10,h*.55,.5,ox+5,oy+h*.14,esp,C.vidro);
-    const pu=a.pm||C.puxa;if(a.t==='porta'){const hx=a.lado==='d'?ox+2:ox+w-3,l=Math.min(h-4,a.alto||18);B(v,1,l,2,hx,a.baixo?oy+3:a.topo?oy+h-l-3:oy+(h-l)/2,esp,pu)}
+    const pu=a.pm||C.alca;if(a.t==='porta'){const hx=a.lado==='d'?ox+2:ox+w-3,l=Math.min(h-4,a.alto||18);B(v,1,l,2,hx,a.baixo?oy+3:a.topo?oy+h-l-3:oy+(h-l)/2,esp,pu)}
     else if(a.t==='cima')B(v,Math.min(w-4,18),1,2,ox+w/2-Math.min(w-4,18)/2,oy+2,esp,pu);else B(v,Math.min(w-4,a.visor?w-10:22),1,2,ox+w/2-Math.min(w-4,a.visor?w-10:22)/2,oy+h-3.5,esp,pu)}
   if(a.t==='gaveta'){f.curso=Math.min(d-8,a.curso||48);const bw=w-3,bd=d-esp-3,bh=a.bh||Math.max(6,h-7),z=-bd,c=new T.Group();c.position.set(1.5,1.5,z);v.add(c);B(c,bw,1,bd,0,0,0,C.casco);B(c,1.2,bh,bd,0,0,0,C.casco);B(c,1.2,bh,bd,bw-1.2,0,0,C.casco);B(c,bw,bh,1.2,0,0,0,C.casco);
     if(a.k){const r=guarda(c,a.k,bw-3,a.h-5,bd-3);r.position.set(1.5,1,1.5)}for(const n of a.niveis||[]){B(c,bw,1,bd,0,n,0,C.inox);const r=guarda(c,a.k,bw-3,28,bd-3);r.position.set(1.5,n+1,1.5)}}
@@ -93,6 +93,7 @@ for(const o of A.opcoes||[]){const h=document.createElement('p');h.innerHTML='<b
 function tam(){const r=cv.parentNode.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();NR()}
 new ResizeObserver(tam).observe(cv.parentNode);
 const ct=pw(...A.centro);sol.position.set(ct.x+1.6,5.5,ct.z+2.6);sol.target.position.copy(ct);Object.assign(sol.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:10});
+for(const k in A.cores||{}){C[k].color.set(A.cores[k]).convertSRGBToLinear();C[k].map=null}
 monta();tam();ver('geral',true);diz(A.dica);$('load').remove();
 document.fonts&&document.fonts.ready.then(()=>{const c=cotas;if(c)monta()});
 let ult=performance.now();(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-ult)/1000||0);ult=t;
