@@ -4,9 +4,11 @@ const $=i=>document.getElementById(i);
 const HT=250,LS='ap-plan-';
 const T=THREE,mat=(c,o={})=>new T.MeshLambertMaterial({color:c,...o});
 const grain=(()=>{const c=document.createElement('canvas');c.width=128;c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,128,256);for(let i=0;i<70;i++){x.fillStyle=`rgba(90,50,20,${Math.random()*.16})`;x.fillRect(Math.random()*128,0,1+Math.random()*2,256)}return new T.CanvasTexture(c)})();
+// azulejo do banheiro como no vídeo: placas claras de 58 × 30 cm com rejunte cinza
+function azulejo(){const k=document.createElement('canvas');k.width=580;k.height=300;const x=k.getContext('2d');x.fillStyle='#9c9a95';x.fillRect(0,0,580,300);x.fillStyle='#efece5';x.fillRect(3,3,574,294);const t=new T.CanvasTexture(k);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=8;const m=new T.MeshLambertMaterial({map:t});m.userData.cm=[58,30];return m}
 const C={wood:mat(0xc79a6b,{map:grain}),claro:mat(0xb4c3b6),porta:mat(0xb0714a),casco:mat(0xeceae4),pedra:mat(0xc9c6c0),parede:mat(0xe9e6df),mureta:mat(0xe2ded5),piso:mat(0xb9c2c6),linha:mat(0x98a3a8),lam:mat(0xffffff),inox:mat(0xb9bdc1),
   preto:mat(0x22262a),vidro:mat(0x1b2328,{transparent:true,opacity:.8}),branco:mat(0xffffff),puxa:mat(0x3b3f42),alca:mat(0x3b3f42),dentro:mat(0xe9edf0),fosco:mat(0xeaf2f4,{transparent:true,opacity:.6}),alu:mat(0xdfe3e5),tecido:mat(0x8fa9bd),areia:mat(0xd8c7ae),
-  verde:mat(0x4f9d76),amar:mat(0xe3b341),verm:mat(0xc8553d),azul:mat(0x3f7fae),rodape:mat(0x8a8f92)};
+  verde:mat(0x4f9d76),amar:mat(0xe3b341),verm:mat(0xc8553d),azul:mat(0x3f7fae),rodape:mat(0x8a8f92),espelho:mat(0xbdd3da),box:mat(0xbfe0e4,{transparent:true,opacity:.28}),azulejo:azulejo()};
 // laminado: réguas de 19 × 120 cm; a textura repete a cada 240 × 152 cm
 {const c=document.createElement('canvas');c.width=960;c.height=608;const x=c.getContext('2d');for(let l=0;l<8;l++)for(let k=-1;k<3;k++){const X=k*480+(l*175)%480,v=(l*37+k*53)%17-8;x.fillStyle=`rgb(${150+v},${104+v},${86+v})`;x.fillRect(X,l*76,480,76);x.fillStyle='#5d3d31';x.fillRect(X,l*76,2,76);x.fillRect(X,l*76,480,1);for(let g=0;g<14;g++){x.fillStyle=`rgba(70,36,24,${.03+.05*((g*7+l)%3)})`;x.fillRect(X,l*76+(g*31+k*11)%74,480,1)}}
 const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;C.lam.map=t;C.lam.userData.cm=[240,152];t.encoding=T.sRGBEncoding}
@@ -16,7 +18,8 @@ function projeta(l,c,w,yp){const h=w*9/16,k=document.createElement('canvas');k.w
   for(const[f,b,a]of[['#3c4a63',230,40],['#1d2a3d',285,26]]){x.fillStyle=f;x.beginPath();x.moveTo(0,360);for(let i=0;i<=640;i+=8)x.lineTo(i,b+Math.sin(i/70+b)*a+Math.sin(i/23)*a*.25);x.lineTo(640,360);x.fill()}
   const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));o.rotation.y=Math.PI;o.position.set(c[0],c[1],yp-.6);root.add(o);
   const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[c[0]+a*w/2,c[1]+b*h/2,yp-1]),v=[];for(let i=0;i<4;i++)v.push(l[0],l[2],l[1],...q[i],...q[(i+1)%4]);const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(v,3));root.add(new T.Mesh(G,new T.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.1,side:T.DoubleSide,depthWrite:false})))}
-const pedraPreta=()=>new T.MeshPhongMaterial({color:0x000000,specular:0x0b0b0c,shininess:110});
+// granito da foto que o casal mandou; 30 cm por repetição, espelhada para não mostrar emenda
+const pedraPreta=()=>{const t=new T.TextureLoader().load('img/pedra.jpg',NR);t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=8;const m=new T.MeshPhongMaterial({map:t,specular:0x0b0b0c,shininess:110});m.userData.cm=[30,30];return m};
 const UB=new T.BoxGeometry(1,1,1),UC=new T.CylinderGeometry(.5,.5,1,24);
 const put=(p,g,m,w,h,d,x,y,z)=>{const o=new T.Mesh(g,m);o.scale.set(w,h,d);o.position.set(x+w/2,y+h/2,z+d/2);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const B=(p,w,h,d,x,y,z,m)=>put(p,UB,m,w,h,d,x,y,z);           // caixa pelo canto mínimo
@@ -50,6 +53,7 @@ function frente(M,a){const{g,d}=M,q=.2,w=a.w-2*q,h=a.h-2*q,x=a.x+q,y=a.y+q,esp=a
   const px=a.t==='porta'&&a.lado==='d'?x+w:x,py=a.t==='cima'?y+h:y;v.position.set(px,py,d-esp);
   const ox=x-px,oy=y-py;
   if(a.t==='vigia'){v.position.set(x,y+h/2,d-1);const r=new T.Mesh(new T.TorusGeometry(w/2-3,3,10,36),C.inox);r.position.set(w/2,0,2);const gl=new T.Mesh(new T.SphereGeometry(w/2-4,24,12,0,Math.PI*2,0,Math.PI/2),C.vidro);gl.rotation.x=Math.PI/2;gl.scale.y=.35;gl.position.set(w/2,0,1);v.add(r,gl)}
+  else if(a.t==='corre'){B(v,w,h,.8,ox,oy,a.z||0,m);B(v,1.5,30,3,ox+w-5,oy+h/2-15,(a.z||0)-1,C.alu)}
   else{B(v,w,h,esp,ox,oy,0,m);
     if(a.visor)B(v,w-10,h*.55,.5,ox+5,oy+h*.14,esp,C.vidro);
     const pu=a.pm||C.alca;if(a.t==='porta'){const hx=a.lado==='d'?ox+2:ox+w-3,l=Math.min(h-4,a.alto||18);B(v,1,l,2,hx,a.baixo?oy+3:a.topo?oy+h-l-3:oy+(h-l)/2,esp,pu)}
@@ -59,7 +63,7 @@ function frente(M,a){const{g,d}=M,q=.2,w=a.w-2*q,h=a.h-2*q,x=a.x+q,y=a.y+q,esp=a
   else if(a.k){const r=guarda(g,a.k,a.w-4,Math.min(a.h,30),d-7);r.position.set(a.x+2,a.y+1.6,2)}
   for(const n of a.extraK||[]){const r=guarda(g,n[0],a.w-4,26,d-7);r.position.set(a.x+2,n[1],2)}
   v.traverse(o=>{o.userData.f=f});FR.push(f);M.fr.push(f);pose(f)}
-function pose(f){const s=f.at*f.at*(3-2*f.at),v=f.v;if(f.t==='gaveta')v.position.z=f.M.d-(f.esp||1.8)+f.curso*s;else if(f.t==='porta')v.rotation.y=(f.lado==='d'?1:-1)*(f.ang||1.66)*s;else if(f.t==='vigia')v.rotation.y=-1.42*s;else if(f.t==='cima')v.rotation.x=-1.6*s;else v.rotation.x=1.5*s}
+function pose(f){const s=f.at*f.at*(3-2*f.at),v=f.v;if(f.t==='corre')v.position.x=f.x+.2+f.curso*s;else if(f.t==='gaveta')v.position.z=f.M.d-(f.esp||1.8)+f.curso*s;else if(f.t==='porta')v.rotation.y=(f.lado==='d'?1:-1)*(f.ang||1.66)*s;else if(f.t==='vigia')v.rotation.y=-1.42*s;else if(f.t==='cima')v.rotation.x=-1.6*s;else v.rotation.x=1.5*s}
 
 /* ---------- cena ---------- */
 const cv=$('c'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
@@ -79,12 +83,12 @@ function monta(){while(root.children.length){const o=root.children.pop();o.paren
   lista();sombra=true;NR()}
 function esconde(){const e=(A.vistas.find(i=>i[0]===vista)||[])[4]||'';for(const k of'nws')LADO[k].visible=!e.includes(k)}
 /* quanto cada peça avança quando aberta, e quanto sobra até o próximo móvel de piso na frente dela (null = nada na frente) */
-const alcance=f=>f.t==='gaveta'?f.curso:f.t==='baixo'||f.t==='cima'?f.h:f.w;
-function sobra(f){const M=f.M,[x1,y1,x2,y2]=M.b,n=alcance(f);if(M.z[0]>=90||f.t==='cima')return null;const v=M.dir==='n'?[x1+f.x,x1+f.x+f.w]:M.dir==='s'?[x2-f.x-f.w,x2-f.x]:[y2-f.x-f.w,y2-f.x];let m=null;
+const alcance=f=>f.t==='gaveta'||f.t==='corre'?f.curso:f.t==='baixo'||f.t==='cima'?f.h:f.w;
+function sobra(f){const M=f.M,[x1,y1,x2,y2]=M.b,n=alcance(f);if(M.z[0]>=90||f.t==='cima'||f.t==='corre')return null;const v=M.dir==='n'?[x1+f.x,x1+f.x+f.w]:M.dir==='s'?[x2-f.x-f.w,x2-f.x]:[y2-f.x-f.w,y2-f.x];let m=A.fim?(M.dir==='n'?A.fim.n-y2:A.fim.w-x2)-n:null;
   for(const o of MODS){if(o===M||o.z[0]>=90)continue;const[a,b,c,d]=o.b,l=M.dir==='w'?[b,d]:[a,c],k=M.dir==='n'?b-y2-n:M.dir==='s'?y1-n-d:a-x2-n;if(Math.min(v[1],l[1])-Math.max(v[0],l[0])>3&&k>=0&&(m===null||k<m))m=k}return m}
-const medida=f=>`${cm(f.w)} × ${cm(f.h)}, ${f.t==='cima'?'sobe':'abre'} ${cm(alcance(f))}`;
+const medida=f=>`${cm(f.w)} × ${cm(f.h)}, ${f.t==='cima'?'sobe':f.t==='corre'?'corre':'abre'} ${cm(alcance(f))}`;
 function alcances(){alcSujo=false;while(alc.children.length)alc.remove(alc.children[0]);if(!ligado($('med')))return;cotas.visible=!FR.some(f=>f.go===1);root.updateMatrixWorld(true);
-  for(const f of FR){if(f.go!==1||f.t==='cima'||!f.M.g.parent.visible)continue;const n=alcance(f),y=f.t==='gaveta'?f.y+f.h+2:f.t==='baixo'?f.y+2:f.y+f.h/2,x=f.t==='porta'?(f.lado==='d'?f.x+f.w:f.x):f.x+f.w/2,pt=z=>f.M.g.localToWorld(new T.Vector3(x,y,z)).multiplyScalar(100),a=pt(f.M.d),b=pt(f.M.d+n),s=sobra(f);
+  for(const f of FR){if(f.go!==1||f.t==='cima'||f.t==='corre'||!f.M.g.parent.visible)continue;const n=alcance(f),y=f.t==='gaveta'?f.y+f.h+2:f.t==='baixo'?f.y+2:f.y+f.h/2,x=f.t==='porta'?(f.lado==='d'?f.x+f.w:f.x):f.x+f.w/2,pt=z=>f.M.g.localToWorld(new T.Vector3(x,y,z)).multiplyScalar(100),a=pt(f.M.d),b=pt(f.M.d+n),s=sobra(f);
     risca(alc,a,b,medida(f),0x0b6b3a);if(s!==null)risca(alc,b,pt(f.M.d+n+s),'sobra '+cm(s),0xd9480f)}}
 function risca(g,p,q,t,cor,esc){const l=new T.Line(new T.BufferGeometry().setFromPoints([p,q]),new T.LineBasicMaterial({color:cor,depthTest:false,transparent:true}));l.renderOrder=8;g.add(l,etiqueta(t,p.clone().lerp(q,.5),esc,cor));
   for(const e of[p,q]){const k=new T.Mesh(UB,new T.MeshBasicMaterial({color:cor,depthTest:false,transparent:true}));k.scale.setScalar(2);k.position.copy(e);k.renderOrder=8;g.add(k)}}
