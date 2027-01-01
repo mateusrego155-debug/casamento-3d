@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Quarto planejado</title>
+<meta name="claude:search" content="Rascunho 3D do quarto planejado do apartamento, com guarda-roupa, cama e mesas de cabeceira provisórios que abrem com um clique.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="planejados.css?v=a7e603ec"></head><body>
+<header><h1>Quarto planejado<small>Nosso apartamento</small></h1><nav aria-label="Ambientes"><a href="index.html">Apartamento</a><a href="cozinha.html">Cozinha planejada</a><a href="quarto.html" aria-current="page">Quarto planejado</a></nav></header>
+<main><canvas id="c" aria-label="Quarto planejado em 3D"></canvas><div class="bar t"><button id="tudo">Abrir tudo</button><button id="nada">Fechar tudo</button><button id="med" aria-pressed="false">Medidas</button></div><div id="dica" role="status"></div><div class="bar b" id="vistas"></div><p id="load" style="position:absolute;inset:45% 0 auto;text-align:center">Montando o 3D…</p></main>
+<aside><h2>Rascunho</h2><p class="mut">Este é o Quarto 1. Os móveis são provisórios, só para deixar a visão pronta.</p><div id="opcoes"></div><h2>Cada módulo</h2><p class="mut">Largura × altura × profundidade, em cm. Clique para abrir.</p><div id="lista"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>window.AMBIENTE='quarto'</script><script src="ambientes.js?v=a7e603ec"></script><script src="planejados.js?v=a7e603ec"></script></body></html>
