@@ -90,35 +90,37 @@ quarto:{dica:'Rascunho: as medidas do quarto são as da planta, mas os móveis a
   for(const x of[545])modulo(root,{n:'Mesa de cabeceira',dir:'n',b:[x,14,x+44,52],z:[28,58],uso:'Provisório, suspensa.',f:[G('Gaveta',0,1,44,28,'pote',{bh:12})]});
  }}};
 /* banheiro: louças, chuveiro e ralos ficam onde a construtora deixou */
-AMB.banheiro={dica:'Clique nas portas e gavetas para abrir, inclusive a porta do banheiro e o vidro do box.',centro:[490,325,90],fim:{n:385,w:516},
+AMB.banheiro={dica:'Clique na porta do banheiro e no vidro do box para abrir.',cores:{pedra:()=>pedraPreta()},centro:[490,325,90],fim:{n:385,w:516},
  opcoes:[{id:'box',n:'Box do chuveiro',vista:'box',v:[['correr','De correr','Vidro de 8 mm com uma folha fixa e outra que corre. Fecha tudo, mas a passagem fica em 48 cm.'],['fixo','Vidro fixo','Só uma folha de 48 cm, sem porta. A entrada fica com 52 cm e é mais fácil de limpar, mas pode espirrar água para fora.']]}],
- vistas:[['geral','Banheiro todo',[478,690,365],[488,318,112],'s'],['dentro','Da porta',[398,362,160],[530,300,92],'',82],['pia','Pia e espelho',[446,383,150],[427,266,116],'',82],['vaso','Armário do vaso',[432,381,150],[490,268,128],'',84],['box','Box',[402,345,165],[560,338,100],'',70],['cima','De cima',[490,326,470],[490,325,0]]],
- cotas:c=>[[[390,382,2],[590,382,2],'200'],[[586,285,2],[586,385,2],'100'],[[453,268,2],[453,385,2],'120'],[[520,345,2],[590,345,2],'box 70'],[[391,311,86],[453,311,86],'pia 62'],[[454,293,122],[514,293,122],'60'],[[391,283,113],[453,283,113],'espelho 62'],[[491,332,40],[491,385,40],'53 livres'],c.box==='fixo'?[[518,333,100],[518,385,100],'entrada 52']:[[518,337,100],[518,385,100],'passagem 48']],
+ vistas:[['geral','Banheiro todo',[478,690,365],[488,318,112],'s'],['dentro','Da porta',[398,362,160],[530,300,92],'',82],['pia','Pia e espelho',[446,383,150],[427,266,116],'',82],['vaso','Prateleiras',[432,381,150],[490,268,128],'',84],['box','Box',[402,345,165],[560,338,100],'',70],['cima','De cima',[490,326,470],[490,325,0]]],
+ cotas:c=>[[[390,382,2],[590,382,2],'200'],[[586,285,2],[586,385,2],'100'],[[453,268,2],[453,385,2],'120'],[[520,345,2],[590,345,2],'box 70'],[[391,311,86],[453,311,86],'pia 62'],[[454,290,150],[514,290,150],'60'],[[391,278,110],[514,278,110],'123'],[[392,268,198],[452,268,198],'espelho 60'],[[491,332,40],[491,385,40],'53 livres'],c.box==='fixo'?[[518,333,100],[518,385,100],'entrada 52']:[[518,337,100],[518,385,100],'passagem 48']],
  monta(c){
   W(root,390,265,590,385,-2,0,C.piso);for(const x of[450,510,570])W(root,x,265,x+.5,385,0,.1,C.linha);W(root,390,325,590,325.5,0,.1,C.linha);W(root,300,294,390,385,-2,0,C.lam);const z=C.azulejo;
   parede([0,1],[[380,255,600,265,0,HT,z],[520,265,590,285,0,HT,z]]);parede([0,-1],[[380,385,600,395,0,HT,z]]);
   parede([1,0],[[380,265,390,314,0,HT,z],[380,375,390,385,0,HT,z],[380,314,390,375,211,HT,z]]);
   parede([-1,0],[[590,265,600,294,0,HT,z],[590,375,600,385,0,HT,z],[590,294,600,375,0,150,z],[590,294,600,375,220,HT,z],[593,294,596,375,150,220,C.fosco],[592,294,598,297,150,220,C.alu],[592,372,598,375,150,220,C.alu],[592,294,598,375,150,153,C.alu],[592,294,598,375,217,220,C.alu],[592,294,598,375,172,175,C.alu]]);
   this.moveis(c);
-  modulo(root,{n:'Porta do banheiro',dir:'w',b:[386,314,390,375],z:[0,209],vazio:1,med:'61 × 209',uso:'A da construtora. Abre para dentro e encosta na parede, sem bater no gabinete nem no vaso.',f:[{t:'porta',n:'Porta',x:0,y:0,w:61,h:209,lado:'e',ang:1.5,m:C.porta,esp:3.5,pm:C.inox,alto:12}]})},
+  modulo(root,{n:'Porta do banheiro',dir:'w',b:[386,314,390,375],z:[0,209],vazio:1,med:'61 × 209',uso:'A da construtora. Abre para dentro e encosta na parede, sem bater na pia nem no vaso.',f:[{t:'porta',n:'Porta',x:0,y:0,w:61,h:209,lado:'e',ang:1.5,m:C.porta,esp:3.5,pm:C.inox,alto:12}]})},
  moveis(c={}){
   /* da construtora */
   W(root,391,266,453,312,80,84,C.branco);W(root,403,278,441,304,84,84.3,C.dentro);Y(root,2.4,24,422,84,271,C.inox);W(root,421,271,423,287,106,108,C.inox);Y(root,2,4,422,102.5,286,C.inox);
   modulo(root,{n:'Vaso sanitário',dir:'n',b:[473,265,509,332],z:[0,76],vazio:1,med:'36 × 76 × 67',uso:'O da construtora, no mesmo lugar.',f:[],extra(g){B(g,34,40,17,1,36,0,C.branco);Y(g,4,1,18,76,8,C.inox);B(g,22,36,38,7,0,8,C.branco);const a=Y(g,36,38,18,0,45,C.branco);a.scale.z=44;const t=Y(g,37,3,18,38,45,C.dentro);t.scale.z=45}});
-  W(root,517,285,520,385,0,2,C.rodape);B(root,14,7,14,548,203,290,C.branco);B(root,3,3,8,553.5,206,285,C.branco);for(const z of[110,195])Y(root,5,3,555,z,287,C.inox);W(root,556,328,568,340,0,.3,C.alu);
-  /* marcenaria */
-  modulo(root,{n:'Gabinete da pia',dir:'n',b:[391,265,453,308],z:[28,79.5],uso:'Suspenso, para passar o rodo embaixo. O cano da pia desce até o piso, então o fundo precisa de um recorte.',f:[P('Limpeza',0,0,31,51.5,'garrafa','e',{ang:1.45}),G('Higiene',31,29.5,31,22,'pote',{bh:10,curso:32}),G('Papel e estoque',31,0,31,29.5,'pote',{bh:16,curso:32})]});
-  modulo(root,{n:'Espelheira',dir:'n',b:[391,265,453,280],z:[115,193],uso:'Espelho na frente e 15 cm de fundo atrás: escovas, cremes e remédios.',prat:[26,52],f:[P('Espelho esquerdo',0,0,31,78,'copo','e',{m:C.espelho,ang:1.45,baixo:1,extraK:[['pote',27.5],['copo',53.5]]}),P('Espelho direito',31,0,31,78,'pote','d',{m:C.espelho,baixo:1,ang:1.5,extraK:[['copo',27.5],['pote',53.5]]})]});
-  modulo(root,{n:'Em cima do espelho',dir:'n',b:[391,265,453,290],z:[196,A2],uso:'Até o teto: toalhas de banho e reserva. O fundo avança 10 cm e esconde uma fita de LED para o espelho.',f:[BA('Maleiro',0,0,62,A2-196,'roupa')]});
-  modulo(root,{n:'Armário do vaso',dir:'n',b:[454,265,514,290],z:[125,A2],uso:'Usa a parede vazia em cima do vaso. Embaixo, um nicho aberto; em cima, toalhas e papel até o teto.',prat:[28,71],f:[P('Esquerda',0,28,30,43,'roupa','e',{baixo:1,ang:1.5}),P('Direita',30,28,30,43,'pote','d',{baixo:1,ang:1.5}),BA('Maleiro',0,71,60,A2-125-71,'roupa')],extra(g){const r=guarda(g,'pote',40,18,20);r.position.set(3,1.6,2)}});
+  W(root,517,285,520,385,0,2,C.pedra);B(root,14,7,14,548,203,290,C.branco);B(root,3,3,8,553.5,206,285,C.branco);for(const z of[110,195])Y(root,5,3,555,z,287,C.inox);W(root,556,328,568,340,0,.3,C.alu);
+  /* sem armários: só pedra, fixada na parede; o cano da pia desce até o piso como no vídeo */
+  const lajes=(n,uso,x1,x2,fundo,zs,g2)=>modulo(root,{n,dir:'n',b:[x1,265,x2,265+fundo],z:[zs[0],zs.at(-1)+2],vazio:1,med:`${x2-x1} × ${fundo}, 2 de espessura`,uso,f:[],extra(g){zs.forEach((z,i)=>{B(g,x2-x1,2,fundo,0,z-zs[0],0,C.pedra);if(g2[i]){const[k,x,w,h]=g2[i],q=guarda(g,k,w,h,fundo-2);q.position.set(x,z-zs[0]+2,1)}})}});
+  Y(root,5,80,422,0,280,C.branco);
+  lajes('Prateleira embaixo da pia','Uma só, a 40 cm do chão, para o rodo passar livre embaixo. Precisa de um furo para o cano da pia.',391,453,32,[40],[['roupa',36,24,20]]);
+  lajes('Prateleira do espelho','Corrida, da parede até o box: escovas, sabonete e cremes. O espelho liso apoia nela.',391,514,12,[112],[['copo',66,40,12]]);
+  lajes('Prateleiras em cima do vaso','Duas, para toalhas e papel.',454,514,22,[152,188],[['roupa',4,50,22],['roupa',4,50,22]]);
+  W(root,392,265,452,265.8,114.2,196,C.espelho);
   /* box */
   const fx=c.box==='fixo';
   modulo(root,{n:'Box de vidro',dir:'w',b:[516,285,520,385],z:[2,192],vazio:1,med:fx?'48 × 190':'100 × 190',uso:'Vidro temperado de 8 mm. Meça o vão depois do azulejo pronto, em cima e embaixo.',f:fx?[]:[{t:'corre',n:'Porta de correr',x:0,y:0,w:52,h:188,m:C.box,curso:48,z:2.4}],
    extra(g){B(g,fx?48:50,188,.8,fx?52:50,0,.6,C.box);B(g,fx?48:100,2,4,fx?52:0,188,0,C.alu);if(!fx)B(g,100,1,4,0,0,0,C.alu)}});
-  for(const z of[95,122])W(root,566,361,590,385,z,z+1.2,C.pedra);                                                  // prateleiras de canto, abaixo da janela
-  /* acessórios: toalheiro na parede sul, papeleira na lateral do gabinete, lixeira entre gabinete e vaso */
+  for(const z of[95,122])W(root,566,361,590,385,z,z+2,C.pedra);                                                  // prateleiras de canto em pedra, abaixo da janela
+  /* acessórios: toalheiro na parede sul, papeleira e lixeira entre a pia e o vaso */
   W(LADO.s,456,377,513,379,150,152,C.inox);for(const x of[457,510])W(LADO.s,x,378,x+2,385,150,152,C.inox);W(LADO.s,464,375.5,504,380.5,98,152.6,C.tecido);
-  W(root,453,292,455,304,66,67.5,C.inox);{const r=Y(root,10,10,459,56,298,C.branco);r.rotation.x=Math.PI/2}W(root,456,272,469,296,0,28,C.alu)}};
+  W(root,457,265,469,267,68,70,C.inox);{const r=Y(root,10,10,463,62,272,C.branco);r.rotation.z=Math.PI/2}W(root,456,272,469,296,0,28,C.alu)}};
 function w0(t,w){return(t-w)/2}
 
 /* projeto inteiro: casca do 403 + os mesmos móveis das páginas de cozinha e quarto */
@@ -137,4 +139,4 @@ AMB.geral={dica:'O projeto inteiro. Arraste para girar, role para chegar perto e
   for(const r of[[280,10,290,294],[290,285,300,294],[370,285,380,294],[380,255,590,265],[380,265,390,314],[380,375,390,385],[370,385,590,395],[290,385,300,395],[280,385,290,635],[520,265,590,285]])W(root,...r,0,HT,C.parede);
   for(const r of[[300,285,370,294],[300,385,370,395],[380,314,390,375]])W(root,...r,211,HT,C.parede);
   for(const[x,y,a,b]of[[300,219,4,66],[300,395,4,66]])W(root,x,y,x+a,y+b,0,209,C.porta);W(root,390,371,446,375,0,209,C.porta);   // portas internas abertas
-  const orig={...C};pinta(AMB.cozinha.cores);AMB.cozinha.moveis(c);Object.assign(C,orig);AMB.quarto.moveis();AMB.banheiro.moveis()}};
+  const orig={...C};pinta(AMB.cozinha.cores);AMB.cozinha.moveis(c);AMB.banheiro.moveis();Object.assign(C,orig);AMB.quarto.moveis()}};
