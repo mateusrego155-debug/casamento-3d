@@ -8,37 +8,42 @@ function cuba(l,x1,y1,x2,y2,f,m){W(LADO[l],x1,y1,x2,y2,f,f+1,m);for(const r of[[
 function torneira(l,x,y,dz){Y(LADO[l],2.4,28,x,TP,y,C.inox);W(LADO[l],x-1,Math.min(y,y+dz),x+1,Math.max(y,y+dz),TP+27,TP+29,C.inox);Y(LADO[l],2,4,x,TP+23.5,y+dz,C.inox)}
 
 const AMB={
-cozinha:{dica:'Passe o mouse e clique em qualquer porta ou gaveta para abrir. Arraste para girar, role para aproximar.',centro:[145,115,90],
- opcoes:[{id:'lava',n:'Lava e seca',vista:'janela',v:[['chao','No chão','No chão sobra a bancada embaixo da janela: mais 70 × 100 cm de apoio ao lado da pia.'],['alta','Elevada','Base de 40 cm com gavetão para roupa suja. A porta fica na altura da cintura, mas some parte da bancada e a máquina cobre uns 15 cm da parte de baixo da janela.']]},
-  {id:'pia',n:'Ao lado da pia',vista:'pia',v:[['gavetao','Gavetões','Três gavetões de 60 cm para panelas, potes e pratos.'],['louca','Lava-louças','Nicho para lava-louças de 8 serviços (referência: 55 × 60,4 × 52,3 cm). Os gavetões saem.']]}],
- vistas:[['geral','Visão geral',[262,455,300],[130,95,95]],['parede','Parede principal',[160,430,150],[155,40,125],'s'],['janela','Janela e lavanderia',[240,130,168],[30,112,104]],['pia','Pia e mureta',[140,-165,190],[130,190,75],'n'],['cima','De cima',[146,118,500],[146,117,0]]],
- cotas:c=>{const r=[[[29,76,94],[72,76,94],'43'],[[72,76,94],[117,76,94],'45'],[[117,76,94],[177,76,94],'60'],[[177,76,94],[197,76,94],'20'],[[200,98,94],[280,98,94],'nicho 80'],
-   [[150,72,2],[150,158,2],'passagem 86'],[[82,218,112],[200,218,112],'pia 120'],[[200,222,2],[280,222,2],'entrada 80'],[[10,104,c.lava==='alta'?130:94],[10,160,c.lava==='alta'?130:94],'máquina 60'],[[198,72,0],[198,72,90],'90'],[[198,50,90],[198,50,145],'55'],[[198,50,145],[198,50,249],'104']];return r},
+cozinha:{dica:'Clique em qualquer porta ou gaveta para abrir. Arraste para girar. Em Opções dá para comparar as versões.',centro:[145,115,90],
+ opcoes:[{id:'ordem',n:'Ordem dos equipamentos',vista:'parede',v:[['mureta','Pia na mureta','Pia onde a construtora deixou, de costas para o fogão. Não mexe no encanamento. Da geladeira à pia e da pia ao fogão dá uns 2,3 m, com uma meia-volta no meio.'],['linha','Geladeira → pia → fogão','Tudo na mesma parede, na ordem de uso: tira, lava e cozinha. Dá uns 1,3 m, sem se virar, e o fogão fica a 60 cm da geladeira. Em troca, a pia muda de lugar e precisa de encanador. A mureta vira bancada livre.']]},
+  {id:'lava',n:'Lava e seca',vista:'janela',v:[['chao','No chão','No chão sobra a bancada embaixo da janela: mais 70 × 100 cm de apoio ao lado da pia.'],['alta','Elevada','Base de 40 cm com gavetão para roupa suja. A porta fica na altura da cintura, mas some parte da bancada e a máquina cobre uns 15 cm da parte de baixo da janela.']]},
+  {id:'pia',n:'Na mureta',vista:'pia',v:[['gavetao','Gavetões','Três gavetões de 60 cm para panelas, potes e pratos.'],['louca','Lava-louças','Nicho para lava-louças de 8 serviços (referência: 55 × 60,4 × 52,3 cm). Os gavetões saem.']]}],
+ caminho:c=>c.ordem==='linha'?[[240,97,100,'1 · geladeira'],[172,60,96,'2 · pia'],[117,60,96,'3 · fogão']]:[[240,97,100,'1 · geladeira'],[110,165,96,'2 · pia'],[147,60,96,'3 · fogão']],
+ vistas:[['geral','Visão geral',[262,455,300],[130,95,95]],['dentro','Por dentro',[236,330,162],[128,70,112],'',66],['parede','Parede principal',[160,455,150],[155,40,122],'s'],['janela','Janela e lavanderia',[262,140,172],[30,112,92],'',66],['pia','Mureta',[140,-165,190],[130,190,75],'n'],['cima','De cima',[146,118,590],[146,117,0]]],
+ cotas:c=>{const L=c.ordem==='linha',q=(x,y,t)=>[[x,76,94],[y,76,94],t],r=[q(29,72,'43'),...(L?[q(72,87,'15'),q(87,147,'60'),q(147,197,'50')]:[q(72,117,'45'),q(117,177,'60'),q(177,197,'20')]),[[200,98,94],[280,98,94],'nicho 80'],
+   [[150,72,2],[150,158,2],'passagem 86'],[[82,218,112],[200,218,112],L?'bancada 120':'pia 120'],[[200,222,2],[280,222,2],'entrada 80'],[[10,104,c.lava==='alta'?130:94],[10,160,c.lava==='alta'?130:94],'máquina 60'],[[198,72,0],[198,72,90],'90'],[[198,50,90],[198,50,145],'55'],[[198,50,145],[198,50,249],'104']];return r},
  monta(c){
   // casca: paredes, shafts, janela, mureta, piso
-  W(root,10,10,280,222,-2,0,C.piso);for(let x=70;x<280;x+=60)W(root,x,10,x+.5,222,0,.1,C.linha);for(let y=70;y<222;y+=60)W(root,10,y,280,y+.5,0,.1,C.linha);W(root,0,222,290,330,-2,0,C.lam);
+  W(root,10,10,280,222,-2,0,C.piso);for(let x=70;x<280;x+=60)W(root,x,10,x+.5,222,0,.1,C.linha);for(let y=70;y<222;y+=60)W(root,10,y,280,y+.5,0,.1,C.linha);W(root,0,222,290,420,-2,0,C.lam);
   parede([0,1],[[0,0,290,10,0,HT]]);parede([-1,0],[[280,0,290,222,0,HT]]);
   parede([1,0],[[0,10,10,98,0,HT],[0,98,10,198,0,110],[0,98,10,198,220,HT],[0,198,10,225,0,HT],[10,10,29,65,0,HT],[3,98,6,198,110,196,C.fosco],[2,98,8,101,110,220,C.alu],[2,195,8,198,110,220,C.alu],[2,146,8,150,110,196,C.alu],[2,98,8,198,110,113,C.alu],...[197,202,207,212,217].map(z=>[2,98,8,198,z,z+2,C.alu])]);
   parede([0,-1],[[10,198,80,225,0,HT]]);
   W(LADO.s,80,215,200,225,0,108,C.mureta);W(LADO.s,80,212,206,236,108,111,C.pedra);
 
   /* parede principal, da esquerda para a direita */
+  const L=c.ordem==='linha',F0=L?87:117,F1=F0+60;
   rodape('n',29,10,72,54);rodape('n',72,10,197,64);
   modulo(root,{n:'Embaixo do tanque',dir:'n',b:[29,10,72,60],z:[PL,BH],uso:'Produtos de limpeza e balde. O sifão e o registro ficam acessíveis.',f:[P('Porta esquerda',0,0,21.5,77,'garrafa','e',{ang:1.35}),P('Porta direita',21.5,0,21.5,77,null,'d',{ang:1.35})]});
-  modulo(root,{n:'Gaveteiro',dir:'n',b:[72,10,117,70],z:[PL,BH],uso:'Talheres em cima, utensílios no meio, panos e potes embaixo.',f:[G('Talheres',0,62,45,15,'talher'),G('Utensílios',0,43,45,19,'pote'),G('Potes',0,0,45,43,'pote',{bh:24})]});
-  modulo(root,{n:'Forno e cooktop',dir:'n',b:[117,10,177,70],z:[PL,BH],casco:C.preto,uso:'Forno de embutir embaixo do cooktop de 4 bocas. Confira o nicho no manual do modelo.',prat:[38],f:[{t:'baixo',n:'Forno',x:0,y:14,w:60,h:59,m:C.preto,visor:1,pm:C.inox},G('Assadeiras',0,0,60,14,null,{bh:8})]});
-  modulo(root,{n:'Porta-temperos',dir:'n',b:[177,10,197,70],z:[PL,BH],uso:'Gaveta vertical: óleo, azeite e temperos ao lado do fogo. Também afasta o cooktop da geladeira.',f:[G('Temperos e óleos',0,0,20,77,'garrafa',{bh:9,niveis:[38]})]});
+  if(!L)modulo(root,{n:'Gaveteiro',dir:'n',b:[72,10,117,70],z:[PL,BH],uso:'Talheres em cima, utensílios no meio, panos e potes embaixo.',f:[G('Talheres',0,62,45,15,'talher'),G('Utensílios',0,43,45,19,'pote'),G('Potes',0,0,45,43,'pote',{bh:24})]});
+  modulo(root,{n:'Forno e cooktop',dir:'n',b:[F0,10,F1,70],z:[PL,BH],casco:C.preto,uso:'Forno de embutir embaixo do cooktop de 4 bocas. Confira o nicho no manual do modelo.',prat:[38],f:[{t:'baixo',n:'Forno',x:0,y:14,w:60,h:59,m:C.preto,visor:1,pm:C.inox},G('Assadeiras',0,0,60,14,null,{bh:8})]});
+  {const x=L?72:177,w=L?15:20;modulo(root,{n:'Porta-temperos',dir:'n',b:[x,10,x+w,70],z:[PL,BH],uso:'Gaveta vertical: óleo, azeite e temperos ao lado do fogo.'+(L?'':' Também afasta o cooktop da geladeira.'),f:[G('Temperos e óleos',0,0,w,77,'garrafa',{bh:9,niveis:[38]})]})}
+  if(L)modulo(root,{n:'Embaixo da pia',dir:'n',b:[147,10,197,70],z:[PL,BH],uso:'Lixeira embutida de um lado e sifão e detergente do outro.',f:[G('Lixeira',0,0,25,77,'lixo',{bh:12}),P('Sifão e detergente',25,0,25,77,null,'d',{ang:1.5})]});
   W(LADO.n,197,10,200,80,0,A2,C.wood);                                    // painel entre cooktop e geladeira
   pedraFuro('n',29,10,72,62,34,18,67,54);cuba('n',34,18,67,54,64,C.branco);torneira('n',50,14,12);
-  W(LADO.n,72,10,197,72,BH,TP,C.pedra);W(LADO.n,72,10,197,11,TP,A0,C.branco);
-  W(LADO.n,118,17,176,66,TP,TP+1,C.preto);for(const x of[133,161])for(const y of[30,53]){Y(LADO.n,11,2,x,TP+1,y,C.puxa);W(LADO.n,x-9,y-.6,x+9,y+.6,TP+3,TP+4,C.puxa);W(LADO.n,x-.6,y-9,x+.6,y+9,TP+3,TP+4,C.puxa)}for(let i=0;i<4;i++)Y(LADO.n,3,2,138+i*6,TP+1,63.5,C.inox);
+  if(L){W(LADO.n,72,10,147,72,BH,TP,C.pedra);pedraFuro('n',147,10,197,72,151,24,193,60);cuba('n',151,24,193,60,72,C.inox);torneira('n',172,16,16)}else W(LADO.n,72,10,197,72,BH,TP,C.pedra);
+  W(LADO.n,72,10,197,11,TP,A0,C.branco);
+  W(LADO.n,F0+1,17,F1-1,66,TP,TP+1,C.preto);for(const x of[F0+16,F0+44])for(const y of[30,53]){Y(LADO.n,11,2,x,TP+1,y,C.puxa);W(LADO.n,x-9,y-.6,x+9,y+.6,TP+3,TP+4,C.puxa);W(LADO.n,x-.6,y-9,x+.6,y+9,TP+3,TP+4,C.puxa)}for(let i=0;i<4;i++)Y(LADO.n,3,2,F0+21+i*6,TP+1,63.5,C.inox);
 
   const cima=(n,x1,x2,uso,f,o)=>modulo(root,{n,dir:'n',b:[x1,10,x2,48],z:[A0,A2],m:C.claro,uso,f,...o}),t=A1-A0,m=A2-A1;
   cima('Aéreo da lavanderia',29,62,'Sabão, amaciante e cabides, em cima do tanque. No maleiro, o que você quase não usa.',[P('Porta',0,0,33,t,'garrafa','d',{baixo:1,extraK:[['pote',34]]}),BA('Maleiro',0,t,33,m,'pote')],{prat:[32,t]});
-  cima('Micro-ondas e despensa',62,117,'Nicho para micro-ondas de 20 L, mantimentos em cima e maleiro até o teto.',[{t:'porta',n:'Micro-ondas',x:3.5,y:3,w:48,h:27,m:C.preto,visor:1,lado:'e',pm:C.inox},P('Mantimentos esquerda',0,35,27.5,t-35,'pote'),P('Mantimentos direita',27.5,35,27.5,t-35,'pote','d'),BA('Maleiro',0,t,55,m,'pote')],{prat:[33.5,t]});
-  modulo(root,{n:'Coifa e armário',dir:'n',b:[117,10,177,48],z:[172,A2],m:C.claro,uso:'Depurador de 60 cm, a 70 cm do cooktop, usando a tomada alta. Pratos e copos em cima.',prat:[41],f:[P('Esquerda',0,0,30,41,'prato','e',{baixo:1}),P('Direita',30,0,30,41,'copo','d',{baixo:1}),BA('Maleiro',0,41,60,m,'pote')]});
-  W(LADO.n,117,11,177,58,160,171.5,C.inox);W(LADO.n,119,13,175,56,159.4,160,C.puxa);
-  cima('Aéreo estreito',177,197,'Copos, xícaras e café.',[P('Porta',0,0,20,t,'copo','e',{baixo:1,extraK:[['copo',24],['copo',46]]}),BA('Maleiro',0,t,20,m,'copo')],{prat:[22.5,44.5,t]});
+  {const a=L?147:62,w=L?50:55,g=L?45:48;cima(L?'Micro-ondas e louças':'Micro-ondas e despensa',a,a+w,'Nicho para micro-ondas de 20 L, '+(L?'louças':'mantimentos')+' em cima e maleiro até o teto.',[{t:'porta',n:'Micro-ondas',x:(w-g)/2,y:3,w:g,h:27,m:C.preto,visor:1,lado:'e',pm:C.inox},P('Porta esquerda',0,35,w/2,t-35,L?'prato':'pote'),P('Porta direita',w/2,35,w/2,t-35,L?'copo':'pote','d',{ang:1.5}),BA('Maleiro',0,t,w,m,'pote')],{prat:[33.5,t]})}
+  modulo(root,{n:'Coifa e armário',dir:'n',b:[F0,10,F1,48],z:[172,A2],m:C.claro,uso:'Depurador de 60 cm, a 70 cm do cooktop. Confira se a tomada alta alcança. Pratos e copos em cima.',prat:[41],f:[P('Esquerda',0,0,30,41,'prato','e',{baixo:1}),P('Direita',30,0,30,41,'copo','d',{baixo:1}),BA('Maleiro',0,41,60,m,'pote')]});
+  W(LADO.n,F0,11,F1,58,160,171.5,C.inox);W(LADO.n,F0+2,13,F1-2,56,159.4,160,C.puxa);
+  {const a=L?62:177,w=L?25:20;cima('Aéreo estreito',a,a+w,L?'Temperos secos, café e mantimentos.':'Copos, xícaras e café.',[P('Porta',0,0,w,t,'copo','e',{baixo:1,extraK:[['copo',24],['copo',46]]}),BA('Maleiro',0,t,w,m,'copo')],{prat:[22.5,44.5,t]})}
 
   const g=modulo(root,{n:'Geladeira',dir:'n',b:[209,20,271,95.5],z:[2,187],casco:C.dentro,esp:4,med:'62 × 185 × 75,5',uso:'Modelo padrão de 400 L em um nicho de 80 × 197 cm, com 9 cm de cada lado e 10 cm atrás e em cima.',prat:[45,75,118],f:[{t:'porta',n:'Refrigerador',x:0,y:0,w:62,h:122,lado:'d',m:C.inox,esp:6,topo:1,alto:34,k:'pote',extraK:[['garrafa',47],['pote',77]]},{t:'porta',n:'Freezer',x:0,y:122,w:62,h:63,lado:'d',m:C.inox,esp:6,baixo:1,alto:26,k:'pote'}]});
   modulo(root,{n:'Em cima da geladeira',dir:'n',b:[200,10,280,70],z:[199,A2],m:C.claro,uso:'Armário fundo até o teto: panelas grandes, caixas e eletros. Precisa de grelha para o ar quente sair.',f:[P('Esquerda',0,0,40,50,'panela','e',{baixo:1}),P('Direita',40,0,40,50,'pote','d',{baixo:1})]});
@@ -56,17 +61,18 @@ cozinha:{dica:'Passe o mouse e clique em qualquer porta ou gaveta para abrir. Ar
 
   /* pia e mureta */
   rodape('s',80,166,200,215);
-  modulo(root,{n:'Canto atrás da pia',dir:'s',b:[10,162,80,198],z:[PL,BH],uso:'Aproveita o canto cego. O acesso é por dentro do armário da pia: bom para panela grande e garrafão.',semLado:1,f:[]});
-  modulo(root,{n:'Embaixo da pia',dir:'s',b:[80,160,140,215],z:[PL,BH],uso:'Lixeira embutida dupla de um lado. Do outro, porta que dá acesso ao canto atrás da pia.',semLado:1,f:[G('Lixeira',0,0,30,77,'lixo',{bh:12}),P('Acesso ao canto',30,0,30,77,null,'d')]});
+  modulo(root,{n:L?'Canto cego':'Canto atrás da pia',dir:'s',b:[10,162,80,198],z:[PL,BH],uso:'Aproveita o canto cego. O acesso é por dentro do armário ao lado: bom para panela grande e garrafão.',semLado:1,f:[]});
+  if(L)modulo(root,{n:'Gaveteiro e canto',dir:'s',b:[80,160,140,215],z:[PL,BH],uso:'Talheres e utensílios, e uma porta que dá acesso ao canto cego.',semLado:1,f:[G('Talheres',0,62,30,15,'talher'),G('Utensílios',0,43,30,19,'pote'),G('Panos',0,0,30,43,'roupa',{bh:24}),P('Acesso ao canto',30,0,30,77,null,'d')]});
+  else modulo(root,{n:'Embaixo da pia',dir:'s',b:[80,160,140,215],z:[PL,BH],uso:'Lixeira embutida dupla de um lado. Do outro, porta que dá acesso ao canto atrás da pia.',semLado:1,f:[G('Lixeira',0,0,30,77,'lixo',{bh:12}),P('Acesso ao canto',30,0,30,77,null,'d')]});
   if(c.pia==='louca'){
-   modulo(root,{n:'Lava-louças',dir:'s',b:[140,160,200,215],z:[PL,BH],med:'nicho 57 × 63 × 55',uso:'Divide a água e o esgoto com a pia. O nicho é justo na profundidade, então o modelo tem de ser escolhido antes da marcenaria.',prat:[12.5],extra(g,w,h,d){B(g,54,1,d-10,3,16,3,C.inox);B(g,54,1,d-10,3,42,3,C.inox);const r=guarda(g,'prato',50,18,d-10);r.position.set(5,17.5,3);const q=guarda(g,'copo',50,14,d-10);q.position.set(5,43.5,3)},
+   modulo(root,{n:'Lava-louças',dir:'s',b:[140,160,200,215],z:[PL,BH],med:'nicho 57 × 63 × 55',uso:(L?'Usa a água e o esgoto que já existem na mureta.':'Divide a água e o esgoto com a pia.')+' O nicho é justo na profundidade, então o modelo tem de ser escolhido antes da marcenaria.',prat:[12.5],extra(g,w,h,d){B(g,54,1,d-10,3,16,3,C.inox);B(g,54,1,d-10,3,42,3,C.inox);const r=guarda(g,'prato',50,18,d-10);r.position.set(5,17.5,3);const q=guarda(g,'copo',50,14,d-10);q.position.set(5,43.5,3)},
     f:[{t:'baixo',n:'Lava-louças',x:0,y:14,w:60,h:63,m:C.inox},G('Gaveta rasa',0,0,60,14,'talher',{bh:8})]});
   }else modulo(root,{n:'Gavetões',dir:'s',b:[140,160,200,215],z:[PL,BH],uso:'Gavetão aproveita mais que porta: você vê tudo de cima, sem agachar.',f:[G('Panos e tampas',0,57,60,20,'pote'),G('Pratos e potes',0,29,60,28,'prato'),G('Panelas',0,0,60,29,'panela')]});
-  pedraFuro('s',80,158,202,215,86,166,134,206);cuba('s',86,166,134,206,72,C.inox);torneira('s',110,210,-17);
+  if(L)W(LADO.s,80,158,202,215,BH,TP,C.pedra);else{pedraFuro('s',80,158,202,215,86,166,134,206);cuba('s',86,166,134,206,72,C.inox);torneira('s',110,210,-17)}
  }},
 
 quarto:{dica:'Rascunho: as medidas do quarto são as da planta, mas os móveis ainda são provisórios.',centro:[440,135,80],
- vistas:[['geral','Visão geral',[440,560,330],[440,120,70]],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['cima','De cima',[441,148,620],[441,147,0]]],
+ vistas:[['geral','Visão geral',[440,560,330],[440,120,70]],['dentro','Por dentro',[352,262,162],[500,90,80],'',72],['armario','Guarda-roupa',[700,130,190],[320,95,115]],['cima','De cima',[441,148,620],[441,147,0]]],
  cotas:()=>[[[290,262,2],[590,262,2],'300'],[[586,10,2],[586,255,2],'245'],[[345,175,2],[404,175,2],'59'],[[300,290,2],[370,290,2],'porta 70']],
  monta(){
   W(root,290,10,590,255,-2,0,C.lam);W(root,290,255,380,295,-2,0,C.lam);

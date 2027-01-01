@@ -53,18 +53,18 @@ function pose(f){const s=f.at*f.at*(3-2*f.at),v=f.v;if(f.t==='gaveta')v.position
 
 /* ---------- cena ---------- */
 const cv=$('c'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
-const S=new T.Scene();S.background=new T.Color(0xe3ebe6);const root=new T.Group();root.scale.setScalar(.01);S.add(root);
+const S=new T.Scene();S.background=new T.Color(0xe9eeea);const root=new T.Group();root.scale.setScalar(.01);S.add(root);
 S.add(new T.HemisphereLight(0xffffff,0xb9aea2,.66));const sol=new T.DirectionalLight(0xfff3e0,.46);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);sol.shadow.radius=3;sol.shadow.bias=-.002;S.add(sol,sol.target);
-const cam=new T.PerspectiveCamera(42,1,.05,60),ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.maxPolarAngle=1.62;ctl.minDistance=.5;ctl.maxDistance=9;
+const cam=new T.PerspectiveCamera(50,1,.05,60),ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.maxPolarAngle=1.62;ctl.minDistance=.5;ctl.maxDistance=9;
 let sujo=true,sombra=true;const NR=()=>{sujo=true};ctl.addEventListener('change',NR);
-const A=AMB[window.AMBIENTE],cfg={};let paredes=[],cotas=null,voo=null,vista='geral',hov=null;
+const A=AMB[window.AMBIENTE],cfg={};let paredes=[],cotas=null,rota=null,voo=null,vista='geral',hov=null;
 for(const o of A.opcoes||[]){let v=null;try{v=localStorage.getItem(LS+o.id)}catch(e){}cfg[o.id]=o.v.some(i=>i[0]===v)?v:o.v[0][0]}
 const pw=(x,y,z)=>new T.Vector3(x/100,z/100,y/100);
 function parede(n,ps){const g=new T.Group();root.add(g);for(const[x1,y1,x2,y2,z0,z1,m]of ps)W(g,x1,y1,x2,y2,z0,z1,m||C.parede);const[a,b,c,d]=ps[0];paredes.push({g,n,x:(n[0]>0?c:a)/100,z:(n[1]>0?d:b)/100})}
 function etiqueta(t,p,esc=1){const c=document.createElement('canvas'),x=c.getContext('2d');x.font='800 44px Figtree,sans-serif';const w=x.measureText(t).width+36;c.width=w;c.height=64;x.font='800 44px Figtree,sans-serif';x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(0,0,w,64,18):x.rect(0,0,w,64);x.fill();x.fillStyle='#0b6b3a';x.textBaseline='middle';x.fillText(t,18,34);
   const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.scale.set(w*.16*esc,64*.16*esc,1);s.position.copy(p);s.renderOrder=9;return s}
 function monta(){while(root.children.length){const o=root.children.pop();o.parent=null}MODS.length=FR.length=paredes.length=0;for(const k of'nws')root.add(LADO[k]=new T.Group());esconde();
-  A.monta(cfg);cotas=new T.Group();root.add(cotas);cotas.visible=$('med').getAttribute('aria-pressed')==='true';const lm=new T.LineBasicMaterial({color:0x0b6b3a,depthTest:false});
+  A.monta(cfg);cotas=new T.Group();root.add(cotas);cotas.visible=ligado($('med'));rota=new T.Group();root.add(rota);if(A.caminho){rota.visible=ligado($('cam'));const c=A.caminho(cfg),pt=c.map(i=>new T.Vector3(i[0],i[2],i[1])),mm=new T.MeshBasicMaterial({color:0xf59a1b,depthTest:false,transparent:true});for(let i=1;i<pt.length;i++){const a=pt[i-1],b=pt[i],o=new T.Mesh(UC,mm);o.scale.set(2.2,a.distanceTo(b),2.2);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());o.renderOrder=7;rota.add(o)}c.forEach((i,n)=>rota.add(etiqueta(i[3],pt[n].clone().setY(pt[n].y+7),1.25)))}const lm=new T.LineBasicMaterial({color:0x0b6b3a,depthTest:false,transparent:true});
   for(const[a,b,t]of A.cotas(cfg)){const p=new T.Vector3(a[0],a[2],a[1]),q=new T.Vector3(b[0],b[2],b[1]),l=new T.Line(new T.BufferGeometry().setFromPoints([p,q]),lm);l.renderOrder=8;cotas.add(l,etiqueta(t,p.clone().lerp(q,.5)));
     for(const e of[p,q]){const k=new T.Mesh(new T.SphereGeometry(1.3,8,6),new T.MeshBasicMaterial({color:0x0b6b3a,depthTest:false}));k.position.copy(e);k.renderOrder=8;cotas.add(k)}}
   lista();sombra=true;NR()}
@@ -73,22 +73,27 @@ const cm=v=>String(Math.round(v*10)/10).replace('.',',');
 function lista(){const L=$('lista');L.textContent='';for(const M of MODS){if(!M.n)continue;const e=document.createElement('div');e.className='mod';const t=document.createElement('b'),s=document.createElement('span');t.textContent=M.n;s.textContent=M.med||`${cm(M.w)} × ${cm(M.h)} × ${cm(M.d)}`;t.append(s);const p=document.createElement('p');p.textContent=M.uso||'';const d=document.createElement('div');
     for(const f of M.fr){const b=document.createElement('button');b.textContent=f.n;b.setAttribute('aria-pressed',f.go===1);b.onclick=()=>muda(f);b.onmouseenter=()=>marca(f);b.onmouseleave=()=>marca(null);f.bt=b;d.append(b)}e.append(t,p,d);M.el=e;L.append(e)}}
 function muda(f,v){f.go=v==null?1-f.go:v;f.bt&&f.bt.setAttribute('aria-pressed',f.go===1);NR()}
-const brilho=new T.Color(0x0f5c3a);function marca(f){if(hov===f)return;for(const[x,on]of[[hov,0],[f,1]])if(x){x.v.traverse(o=>{if(o.isMesh){if(on){o.userData.m=o.material;o.material=o.material.clone();o.material.emissive.copy(brilho)}else if(o.userData.m){o.material.dispose();o.material=o.userData.m}}});x.M.el&&x.M.el.classList.toggle('on',!!on)}hov=f;$('dica').textContent=f?`${f.M.n}: ${f.n}. Clique para ${f.go?'fechar':'abrir'}.`:A.dica;NR()}
+const brilho=new T.Color(0x0f5c3a);function marca(f){if(hov===f)return;for(const[x,on]of[[hov,0],[f,1]])if(x){x.v.traverse(o=>{if(o.isMesh){if(on){o.userData.m=o.material;o.material=o.material.clone();o.material.emissive.copy(brilho)}else if(o.userData.m){o.material.dispose();o.material=o.userData.m}}});x.M.el&&x.M.el.classList.toggle('on',!!on)}hov=f;f&&diz(`${f.M.n}: ${f.n}. Clique para ${f.go?'fechar':'abrir'}.`);if(!f)$('dica').classList.add('some');NR()}
+let quieto=0;function diz(t){const d=$('dica');d.textContent=t;d.classList.remove('some');clearTimeout(quieto);quieto=setTimeout(()=>d.classList.add('some'),6000)}
 const ray=new T.Raycaster(),mo=new T.Vector2();function pega(e){const r=cv.getBoundingClientRect();mo.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mo,cam);
   for(const h of ray.intersectObjects(root.children,true)){let o=h.object,ok=true;if(o.isSprite||o.isLine)continue;while(o){if(!o.visible)ok=false;o=o.parent}if(ok)return h.object.userData.f||null}return null}
 let dn=null;cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];voo=null});cv.addEventListener('pointermove',e=>{if(e.buttons)return;const f=pega(e);cv.style.cursor=f?'pointer':'grab';marca(f)});cv.addEventListener('pointerleave',()=>marca(null));
-cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){const f=pega(e);if(f){muda(f);const h=hov;hov=null;if(h){hov=h;marca(null);marca(f)}f.M.el&&innerWidth>820&&f.M.el.scrollIntoView({block:'nearest'})}}dn=null});
-function ver(k,ja){vista=k;esconde();sombra=true;const v=A.vistas.find(i=>i[0]===k);for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.k===k);const p=pw(...v[2]),a=pw(...v[3]),e=Math.max(1,1.35/cam.aspect);p.sub(a).multiplyScalar(e).add(a);if(ja){cam.position.copy(p);ctl.target.copy(a);ctl.update();NR()}else voo={p0:cam.position.clone(),a0:ctl.target.clone(),p,a,t:0}}
+cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6){const f=pega(e);if(f){muda(f);const h=hov;hov=null;if(h){hov=h;marca(null);marca(f)}f.M.el&&document.body.classList.contains('painel')&&f.M.el.scrollIntoView({block:'nearest'})}}dn=null});
+function ver(k,ja){vista=k;esconde();sombra=true;const v=A.vistas.find(i=>i[0]===k);for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.k===k);const p=pw(...v[2]),a=pw(...v[3]),e=v[5]?1:.74*Math.max(1,1.5/cam.aspect);cam.fov=v[5]||50;cam.updateProjectionMatrix();p.sub(a).multiplyScalar(e).add(a);if(ja){cam.position.copy(p);ctl.target.copy(a);ctl.update();NR()}else voo={p0:cam.position.clone(),a0:ctl.target.clone(),p,a,t:0}}
 const bt=(par,t,fn,k)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;if(k)b.dataset.k=k;$(par).append(b);return b};
 for(const v of A.vistas)bt('vistas',v[1],()=>ver(v[0]),v[0]);
 $('tudo').onclick=()=>FR.forEach(f=>muda(f,1));$('nada').onclick=()=>FR.forEach(f=>muda(f,0));
-$('med').onclick=()=>{const b=$('med'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);cotas.visible=on;NR()};
+const liga=(b,fn)=>{b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on);NR()}},ligado=b=>b.getAttribute('aria-pressed')==='true';
+liga($('med'),on=>{cotas.visible=on});if(A.caminho)liga($('cam'),on=>{rota.visible=on});else $('cam').remove();
+const painel=on=>{document.body.classList.toggle('painel',on);$('abre').setAttribute('aria-pressed',on)};$('abre').onclick=()=>painel(!document.body.classList.contains('painel'));$('fecha').onclick=()=>{painel(false);$('abre').focus()};addEventListener('keydown',e=>{if(e.key==='Escape')painel(false)});
+/* dentro da capa (index.html), a tela cheia é da página de fora: assim não sai ao trocar de ambiente */
+$('tela').onclick=()=>{let d=document;try{if(parent.document)d=parent.document}catch(e){}try{d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}};
 for(const o of A.opcoes||[]){const h=document.createElement('p');h.innerHTML='<b></b>';h.firstChild.textContent=o.n;const d=document.createElement('div');d.className='op';const nt=document.createElement('p');nt.className='mut';const pin=()=>{for(const b of d.children)b.setAttribute('aria-pressed',b.dataset.k===cfg[o.id]);nt.textContent=o.v.find(i=>i[0]===cfg[o.id])[2]};
   for(const[k,t]of o.v){const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{cfg[o.id]=k;try{localStorage.setItem(LS+o.id,k)}catch(e){}hov=null;monta();pin();if(o.vista)ver(o.vista)};d.append(b)}$('opcoes').append(h,d,nt);pin()}
 function tam(){const r=cv.parentNode.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();NR()}
 new ResizeObserver(tam).observe(cv.parentNode);
 const ct=pw(...A.centro);sol.position.set(ct.x+1.6,5.5,ct.z+2.6);sol.target.position.copy(ct);Object.assign(sol.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:10});
-monta();tam();ver('geral',true);$('dica').textContent=A.dica;$('load').remove();
+monta();tam();ver('geral',true);diz(A.dica);$('load').remove();
 document.fonts&&document.fonts.ready.then(()=>{const c=cotas;if(c)monta()});
 let ult=performance.now();(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-ult)/1000||0);ult=t;
   if(voo){voo.t=Math.min(1,voo.t+dt/.8);const s=1-Math.pow(1-voo.t,3);cam.position.lerpVectors(voo.p0,voo.p,s);ctl.target.lerpVectors(voo.a0,voo.a,s);if(voo.t===1)voo=null;NR()}
