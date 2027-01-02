@@ -36,6 +36,7 @@ function guarda(p,k,w,h,d){const g=new T.Group();p.add(g);const R=[C.branco,C.ar
   else if(k==='pote')grade(12,13,(x,z,i)=>Y(g,10,Math.min(h-3,10+i%3*5),x,0,z,R[i%6]));
   else if(k==='garrafa')grade(8.5,9,(x,z,i)=>Y(g,6.5,Math.min(h-4,22+i%2*6),x,0,z,R[(i+3)%6]));
   else if(k==='roupa')grade(Math.min(w-3,26),22,(x,z,i)=>{for(let j=0;j<3&&j*5<h-5;j++)B(g,20,4.4,18,x-10,j*5,z-9,R[(i+j)%3])});
+  else if(k==='sapato')grade(21,26,(x,z,i)=>{for(const q of[-9,.5]){const m=[C.preto,C.branco,C.verm,C.azul,C.areia][i%5];B(g,8.5,4,26,x+q,0,z-13,m);B(g,8.5,5,13,x+q,4,z-13,m)}});
   else if(k==='lixo'){for(const[i,m]of[[0,C.verde],[1,C.rodape]])B(g,w/2-3,Math.min(h-4,32),d-10,2+i*w/2,0,4,m)}
   else if(k==='vassoura'){[C.azul,C.verm,C.wood].forEach((m,i)=>{const x=w*(i+.5)/3;Y(g,2.2,128,x,16,d/2,m);B(g,8.5,12,Math.min(d-3,9),x-4.2,4,Math.max(1,d/2-4.5),m)})}
   return g}

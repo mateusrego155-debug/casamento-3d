@@ -123,20 +123,26 @@ AMB.banheiro={dica:'Clique na porta do banheiro e no vidro do box para abrir.',c
   W(root,457,265,469,267,68,70,C.inox);{const r=Y(root,10,10,463,62,272,C.branco);r.rotation.z=Math.PI/2}W(root,456,272,469,296,0,28,C.alu)}};
 function w0(t,w){return(t-w)/2}
 
+/* sala: por enquanto só o banco com sapateira, na parede da porta, do lado da maçaneta, fora do giro da porta */
+AMB.sala={moveis(){
+  modulo(root,{n:'Banco com sapateira',dir:'w',b:[10,418,48,538],z:[0,41],med:'120 × 46 × 38',uso:'Sente para calçar ou tirar. Embaixo, aberto, os sapatos do dia, para arejar; nas gavetas, os outros. Cabem uns 9 pares.',prat:[17.5],f:[G('Gaveta perto da porta',0,19,60,22,'sapato',{bh:12}),G('Outra gaveta',60,19,60,22,'sapato',{bh:12})],
+   extra(g){B(g,120,5,38,0,41,0,C.tecido);guarda(g,'sapato',117,15,34).position.set(1.5,1.6,2)}});
+  modulo(root,{n:'Porta de entrada',dir:'w',b:[6,544,10,624],z:[0,211],vazio:1,med:'80 × 211',uso:'Abre para dentro e encosta na parede do canto, sem passar pelo banco.',f:[{t:'porta',n:'Porta',x:0,y:0,w:80,h:211,lado:'e',ang:1.55,m:C.porta,esp:3.5,pm:C.inox,alto:12}]})}};
+
 /* projeto inteiro: casca do 403 + os mesmos móveis das páginas de cozinha e quarto */
 AMB.geral={dica:'O projeto inteiro. Arraste para girar, role para chegar perto e clique nas portas e gavetas.',centro:[300,322,60],sombra:4.8,esc:2,
  opcoes:AMB.cozinha.opcoes.map(o=>({...o,vista:'cozinha'})),caminho:AMB.cozinha.caminho,
- vistas:[['geral','Projeto todo',[300,735,1010],[300,332,75]],['cozinha','Cozinha',[215,345,275],[135,95,85],'',62],['sala','Sala',[190,790,560],[150,420,30],'',56],['quarto1','Quarto 1',[430,300,560],[440,128,30],'',50],['banho','Banheiro',[488,420,560],[489,322,40],'',40],['quarto2','Quarto 2',[440,760,520],[440,505,20],'',50],['cima','De cima',[300,324,1330],[300,323,0]]],
- cotas:()=>[[[14,420,3],[278,420,3],'270'],[[240,226,3],[240,634,3],'410'],[[12,140,3],[278,140,3],'270'],[[292,240,3],[588,240,3],'300'],[[574,12,3],[574,254,3],'245'],[[392,372,3],[588,372,3],'200'],[[292,600,3],[588,600,3],'300'],[[310,397,3],[310,634,3],'240']],
+ vistas:[['geral','Projeto todo',[300,735,1010],[300,332,75]],['cozinha','Cozinha',[215,345,275],[135,95,85],'',62],['sala','Sala',[190,790,560],[150,420,30],'',56],['entrada','Entrada',[262,425,165],[22,520,52],'',66],['quarto1','Quarto 1',[430,300,560],[440,128,30],'',50],['banho','Banheiro',[488,420,560],[489,322,40],'',40],['quarto2','Quarto 2',[440,760,520],[440,505,20],'',50],['cima','De cima',[300,324,1330],[300,323,0]]],
+ cotas:()=>[[[14,420,3],[278,420,3],'270'],[[240,226,3],[240,634,3],'410'],[[12,140,3],[278,140,3],'270'],[[292,240,3],[588,240,3],'300'],[[574,12,3],[574,254,3],'245'],[[392,372,3],[588,372,3],'200'],[[292,600,3],[588,600,3],'300'],[[310,397,3],[310,634,3],'240'],[[52,418,50],[52,538,50],'banco 120']],
  monta(c){
   W(root,5,5,595,640,-3,-.1,C.lam);W(root,10,10,280,222,-.1,.1,C.piso);W(root,390,265,590,385,-.1,.1,C.piso);
   for(let x=70;x<280;x+=60)W(root,x,10,x+.5,222,.1,.2,C.linha);for(let y=70;y<222;y+=60)W(root,10,y,280,y+.5,.1,.2,C.linha);
   const jan=(x,y1,y2,a,b)=>[[x+3,y1,x+6,y2,a,b,C.fosco],[x+2,y1,x+8,y1+3,a,b,C.alu],[x+2,y2-3,x+8,y2,a,b,C.alu],[x+2,(y1+y2)/2-2,x+8,(y1+y2)/2+2,a,b,C.alu],[x+2,y1,x+8,y2,a,a+3,C.alu],[x+2,y1,x+8,y2,b-3,b,C.alu]],
    vao=(x,y1,y2,a,b)=>[[x,y1,x+10,y2,0,a],[x,y1,x+10,y2,b,HT],...jan(x,y1,y2,a,b)];
   parede([0,1],[[0,0,600,10,0,HT]]);parede([0,-1],[[0,635,600,645,0,HT]]);
-  parede([1,0],[[0,10,10,98,0,HT],...vao(0,98,198,110,220),[0,198,10,230,0,HT],...vao(0,230,320,8,220),[0,320,10,544,0,HT],[0,544,10,624,211,HT],[3,544,7,624,0,211,C.porta],[0,624,10,635,0,HT],[10,10,29,65,0,HT],[10,198,80,225,0,HT]]);
+  parede([1,0],[[0,10,10,98,0,HT],...vao(0,98,198,110,220),[0,198,10,230,0,HT],...vao(0,230,320,8,220),[0,320,10,544,0,HT],[0,544,10,624,211,HT],[0,624,10,635,0,HT],[10,10,29,65,0,HT],[10,198,80,225,0,HT]]);
   parede([-1,0],[[590,10,600,100,0,HT],...vao(590,100,220,105,215),[590,220,600,294,0,HT],...vao(590,294,375,150,220),[590,375,600,455,0,HT],...vao(590,455,574,105,215),[590,574,600,635,0,HT]]);
   for(const r of[[280,10,290,294],[290,285,300,294],[370,285,380,294],[380,255,590,265],[380,265,390,314],[380,375,390,385],[370,385,590,395],[290,385,300,395],[280,385,290,635],[520,265,590,285]])W(root,...r,0,HT,C.parede);
   for(const r of[[300,285,370,294],[300,385,370,395],[380,314,390,375]])W(root,...r,211,HT,C.parede);
   for(const[x,y,a,b]of[[300,219,4,66],[300,395,4,66]])W(root,x,y,x+a,y+b,0,209,C.porta);W(root,390,371,446,375,0,209,C.porta);   // portas internas abertas
-  const orig={...C};pinta(AMB.cozinha.cores);AMB.cozinha.moveis(c);AMB.banheiro.moveis();Object.assign(C,orig);AMB.quarto.moveis()}};
+  const orig={...C};pinta(AMB.cozinha.cores);AMB.cozinha.moveis(c);AMB.banheiro.moveis();Object.assign(C,orig);AMB.quarto.moveis();AMB.sala.moveis()}};
