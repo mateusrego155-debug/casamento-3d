@@ -13,6 +13,22 @@ const C={wood:mat(0xc79a6b,{map:grain}),claro:mat(0xb4c3b6),porta:mat(0xb0714a),
 {const c=document.createElement('canvas');c.width=960;c.height=608;const x=c.getContext('2d');for(let l=0;l<8;l++)for(let k=-1;k<3;k++){const X=k*480+(l*175)%480,v=(l*37+k*53)%17-8;x.fillStyle=`rgb(${150+v},${104+v},${86+v})`;x.fillRect(X,l*76,480,76);x.fillStyle='#5d3d31';x.fillRect(X,l*76,2,76);x.fillRect(X,l*76,480,1);for(let g=0;g<14;g++){x.fillStyle=`rgba(70,36,24,${.03+.05*((g*7+l)%3)})`;x.fillRect(X,l*76+(g*31+k*11)%74,480,1)}}
 const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;C.lam.map=t;C.lam.userData.cm=[240,152];t.encoding=T.sRGBEncoding}
 const pinta=c=>{for(const k in c||{})if(typeof c[k]==='function')C[k]=c[k]();else{C[k]=mat(c[k]);C[k].color.convertSRGBToLinear()}};
+/* micro-ondas de 20 L (46 × 26 × 33) solto dentro do nicho: corpo oco com prato, painel com relógio e números, e a porta à parte */
+const liso=(h,b)=>{const m=new T.MeshPhongMaterial({color:h,specular:0x555555,shininess:b||60});m.color.convertSRGBToLinear();return m};
+const tela=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'));const t=new T.CanvasTexture(k);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
+const MO={x:4.5,y:2.7,z:1.5,w:46,h:26,d:32,p:33.5};
+function microondas(g){const{x,y,z,w,h,d,p}=MO,c=liso(0xb9bcbe),q=new T.MeshBasicMaterial({color:0xfff0cf}),e=1.6;
+  B(g,w,e,d,x,y,z,c);B(g,w,e,d,x,y+h-e,z,c);B(g,e,h,d,x,y,z,c);B(g,w-p,h,d,x+p,y,z,c);B(g,w,h,1,x,y,z,c);for(const a of[3,w-6])for(const b of[3,d-5])B(g,3,1.2,2,x+a,y-1.2,z+b,C.puxa);
+  B(g,p-2*e,h-2*e,.4,x+e,y+e,z+1,q);B(g,p-2*e,.3,d-2,x+e,y+e,z+1,q);const v=Y(g,24,.8,x+p/2,y+e+1.2,z+d/2,C.fosco);v.castShadow=false;
+  const t=tela(300,624,a=>{a.fillStyle='#15171a';a.fillRect(0,0,300,624);a.fillStyle='#04110f';a.beginPath();a.rect(24,26,252,96);a.fill();a.fillStyle='#5dfbd0';a.font='700 74px ui-monospace,Menlo,Consolas,monospace';a.textAlign='center';a.textBaseline='middle';a.fillText('12:30',150,78);
+    const bt=(s,i,j,l,cor,tx,f)=>{a.fillStyle=cor;a.beginPath();a.rect(24+i*88,146+j*76,l,62);a.fill();a.fillStyle=tx;a.font=f;a.fillText(s,24+i*88+l/2,146+j*76+33)};
+    ['1','2','3','4','5','6','7','8','9','–','0','+'].forEach((s,i)=>bt(s,i%3,i/3|0,76,'#34383d','#ffffff','700 40px Figtree,sans-serif'));bt('Parar',0,4,120,'#7c2f2b','#ffffff','700 32px Figtree,sans-serif');bt('Ligar',1.5,4,120,'#1f7a4d','#ffffff','700 32px Figtree,sans-serif');
+    a.fillStyle='#9aa0a6';a.font='600 26px Figtree,sans-serif';a.fillText('20 litros',150,566)});
+  const n=new T.Mesh(new T.PlaneGeometry(w-p-.6,h-.6),new T.MeshBasicMaterial({map:t}));n.position.set(x+p+(w-p)/2,y+h/2,z+d+.06);g.add(n)}
+function portaMicro(v){const{x,y,z,h,d,p}=MO,l=p-.3;v.position.set(x,y,z+d+.1);B(v,l,h,2.2,0,0,0,liso(0x16181a,90));
+  const t=tela(64,64,a=>{a.fillStyle='#0a0c0e';a.fillRect(0,0,64,64);a.fillStyle='#2c3135';for(let i=0;i<8;i++)for(let j=0;j<8;j++){a.beginPath();a.arc(i*8+4,j*8+4,1.7,0,7);a.fill()}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(6,4);
+  B(v,l-7.4,h-6.4,.2,2.3,3.2,2.1,C.inox);const j=new T.Mesh(new T.PlaneGeometry(l-8.2,h-7.2),new T.MeshPhongMaterial({map:t,specular:0x666666,shininess:90}));j.position.set(2.7+(l-8.2)/2,h/2,2.35);v.add(j);
+  B(v,1.3,h-7,1.2,l-3.2,3.5,3.4,C.inox);for(const b of[4.2,h-5.6])B(v,1.3,1.4,1.4,l-3.2,b,2.1,C.inox)}
 /* bacia do vaso oca (x,z = centro, lx,lz = largura e comprimento, h = altura), com água e cocô no fundo */
 function bacia(p,x,z,lx,lz,h){const m=C.branco.clone();m.side=T.DoubleSide;const o=new T.Mesh(new T.LatheGeometry([[.3,0],[.33,.3],[.5,.85],[.5,1],[.38,1],[.34,.75],[.22,.5],[0,.46]].map(q=>new T.Vector2(...q)),40),m);o.castShadow=o.receiveShadow=true;o.scale.set(lx,h,lz);o.position.set(x,0,z);p.add(o);
   const a=new T.Mesh(new T.CircleGeometry(.5,32),new T.MeshLambertMaterial({color:0xa9d3df}));a.rotation.x=-Math.PI/2;a.scale.set(lx*.56,lz*.56,1);a.position.set(x,h*.56,z);p.add(a);
