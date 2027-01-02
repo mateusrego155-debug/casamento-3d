@@ -2,14 +2,14 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><script>if(top===self&&location.search!=='?solo')location.replace('./#realista')</script><meta name="robots" content="noindex,nofollow">
 <title>Realista</title>
 <meta name="claude:search" content="Apartamento 403 renderizado no Blender: visões em 360 graus da sala, cozinha, quartos e banheiro, com armários fechados ou abertos, e fotos de cada cômodo.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="planejados.css?v=b138f9f5">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="planejados.css?v=422c0c9b">
 <style>canvas{cursor:grab;touch-action:none}#foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14171a}[hidden]{display:none!important}
 #load{position:absolute;inset:auto 0 84px;margin:0 auto;width:max-content;max-width:90%;padding:8px 16px;border-radius:12px;background:rgba(16,24,20,.86);color:#fff;text-align:center;pointer-events:none}
 .ir{position:absolute;left:0;top:0;border:0;border-radius:99px;padding:9px 15px;background:rgba(255,255,255,.94);color:#0a6b3b;font:800 14px Figtree,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}.ir:hover{background:#0a6b3b;color:#fff}
 .seta{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#0a6b3b;font:800 24px Figtree,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.28)}#ant{left:14px}#prox{right:14px}
 .ir:focus-visible,.seta:focus-visible{outline:3px solid #f59a1b;outline-offset:2px}</style></head><body>
 <h1 class="so-leitor">Apartamento realista</h1><main><canvas id="c" aria-label="Cômodo em 360 graus. Arraste para olhar em volta"></canvas><div id="irs"></div><img id="foto" hidden alt=""><button class="seta" id="ant" hidden aria-label="Foto anterior">‹</button><button class="seta" id="prox" hidden aria-label="Próxima foto">›</button><p id="load" role="status"></p></main>
-<div class="bar t"><nav aria-label="Ambientes"><a href="realista.html?v=b138f9f5" aria-current="page">Realista</a><a href="geral.html?v=b138f9f5">Visão geral</a><a href="sala.html?v=b138f9f5">Sala</a><a href="cozinha.html?v=b138f9f5">Cozinha</a><a href="quarto.html?v=b138f9f5">Quarto</a><a href="banheiro.html?v=b138f9f5">Banheiro</a></nav><button id="abrir" aria-pressed="false">Abrir e ligar</button><button id="fotos" aria-pressed="false">Fotos</button><button id="tela">Tela cheia</button></div>
+<div class="bar t"><nav aria-label="Ambientes"><a href="realista.html?v=422c0c9b" aria-current="page">Realista</a><a href="geral.html?v=422c0c9b">Visão geral</a><a href="sala.html?v=422c0c9b">Sala</a><a href="cozinha.html?v=422c0c9b">Cozinha</a><a href="quarto.html?v=422c0c9b">Quarto</a><a href="banheiro.html?v=422c0c9b">Banheiro</a></nav><button id="abrir" aria-pressed="false">Abrir e ligar</button><button id="fotos" aria-pressed="false">Fotos</button><button id="tela">Tela cheia</button></div>
 <div class="bar b" id="vistas"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -19,7 +19,7 @@ const g=new T.SphereGeometry(5,96,64);g.scale(-1,1,1);const bola=new T.Mesh(g,ne
 const AMB={sala:{n:'Sala',p:[150,430],olha:-8,ir:[['cozinha','Cozinha',225,180,120],['banheiro','Banheiro',345,335,120],['quarto','Quarto 1',300,305,150]]},
  cozinha:{n:'Cozinha',p:[206,124],olha:-38,ab:1,ir:[['sala','Sala',245,300,110]]},
  quarto:{n:'Quarto 1',p:[367,215],olha:38,ab:1,ir:[['sala','Sala',322,300,120],['banheiro','Banheiro',345,330,90]]},
- banheiro:{n:'Banheiro',p:[458,347],olha:-10,alt:-24,ab:1,ir:[['sala','Sala',380,343,120]]}}};
+ banheiro:{n:'Banheiro',p:[458,347],olha:-10,alt:-24,ab:1,ir:[['sala','Sala',380,343,120]]}};
 const FT=[['foto_pia2','Pia do banheiro com LED'],['foto_banheiro','Banheiro'],['foto_vaso_ligado','Vaso']];
 let onde='sala',aberto=false,fi=-1,lon=0,lat=0,pedido=0;const tx={},L=new T.TextureLoader(),rad=Math.PI/180;
 const diz=t=>{$('load').hidden=!t;$('load').textContent=t||''};
