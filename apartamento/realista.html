@@ -1,47 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><script>if(top===self&&location.search!=='?solo')location.replace('./#realista')</script><meta name="robots" content="noindex,nofollow">
-<title>Realista</title>
-<meta name="claude:search" content="Apartamento 403 renderizado no Blender: visões em 360 graus da sala, cozinha, quartos e banheiro, com armários fechados ou abertos, e fotos de cada cômodo.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="planejados.css?v=422c0c9b">
-<style>canvas{cursor:grab;touch-action:none}#foto{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14171a}[hidden]{display:none!important}
-#load{position:absolute;inset:auto 0 84px;margin:0 auto;width:max-content;max-width:90%;padding:8px 16px;border-radius:12px;background:rgba(16,24,20,.86);color:#fff;text-align:center;pointer-events:none}
-.ir{position:absolute;left:0;top:0;border:0;border-radius:99px;padding:9px 15px;background:rgba(255,255,255,.94);color:#0a6b3b;font:800 14px Figtree,sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}.ir:hover{background:#0a6b3b;color:#fff}
-.seta{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#0a6b3b;font:800 24px Figtree,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.28)}#ant{left:14px}#prox{right:14px}
-.ir:focus-visible,.seta:focus-visible{outline:3px solid #f59a1b;outline-offset:2px}</style></head><body>
-<h1 class="so-leitor">Apartamento realista</h1><main><canvas id="c" aria-label="Cômodo em 360 graus. Arraste para olhar em volta"></canvas><div id="irs"></div><img id="foto" hidden alt=""><button class="seta" id="ant" hidden aria-label="Foto anterior">‹</button><button class="seta" id="prox" hidden aria-label="Próxima foto">›</button><p id="load" role="status"></p></main>
-<div class="bar t"><nav aria-label="Ambientes"><a href="realista.html?v=422c0c9b" aria-current="page">Realista</a><a href="geral.html?v=422c0c9b">Visão geral</a><a href="sala.html?v=422c0c9b">Sala</a><a href="cozinha.html?v=422c0c9b">Cozinha</a><a href="quarto.html?v=422c0c9b">Quarto</a><a href="banheiro.html?v=422c0c9b">Banheiro</a></nav><button id="abrir" aria-pressed="false">Abrir e ligar</button><button id="fotos" aria-pressed="false">Fotos</button><button id="tela">Tela cheia</button></div>
-<div class="bar b" id="vistas"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const T=THREE,$=i=>document.getElementById(i),cv=$('c'),R=new T.WebGLRenderer({canvas:cv,antialias:true}),S=new T.Scene(),cam=new T.PerspectiveCamera(75,1,.1,20);R.setPixelRatio(Math.min(devicePixelRatio,2));
-const g=new T.SphereGeometry(5,96,64);g.scale(-1,1,1);const bola=new T.Mesh(g,new T.MeshBasicMaterial());bola.rotation.y=Math.PI;bola.visible=false;S.add(bola);
-// p = ponto da câmera na planta (cm); olha = direção inicial em graus (0 = norte, positivo = direita); ir = [destino, rótulo, x, y, altura]
-const AMB={sala:{n:'Sala',p:[150,430],olha:-8,ir:[['cozinha','Cozinha',225,180,120],['banheiro','Banheiro',345,335,120],['quarto','Quarto 1',300,305,150]]},
- cozinha:{n:'Cozinha',p:[206,124],olha:-38,ab:1,ir:[['sala','Sala',245,300,110]]},
- quarto:{n:'Quarto 1',p:[367,215],olha:38,ab:1,ir:[['sala','Sala',322,300,120],['banheiro','Banheiro',345,330,90]]},
- banheiro:{n:'Banheiro',p:[458,347],olha:-10,alt:-24,ab:1,ir:[['sala','Sala',380,343,120]]}};
-const FT=[['foto_pia2','Pia do banheiro com LED'],['foto_banheiro','Banheiro'],['foto_vaso_ligado','Vaso']];
-let onde='sala',aberto=false,fi=-1,lon=0,lat=0,pedido=0;const tx={},L=new T.TextureLoader(),rad=Math.PI/180;
-const diz=t=>{$('load').hidden=!t;$('load').textContent=t||''};
-function des(){lat=Math.max(-85,Math.min(85,lat));const a=lon*rad,b=lat*rad;cam.lookAt(Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a));R.render(S,cam);const w=cv.clientWidth,h=cv.clientHeight,v=new T.Vector3();
-  for(const e of $('irs').children){const[dx,dy,dz]=e.d;v.set(-dy,dz,dx).setLength(5).project(cam);const ok=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;e.hidden=!ok;if(ok)e.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-50%)`}}
-function pega(f){return tx[f]?Promise.resolve(tx[f]):new Promise((ok,no)=>L.load('img/'+f+'.jpg',x=>{x.minFilter=T.LinearFilter;x.generateMipmaps=false;ok(tx[f]=x)},undefined,no))}
-const nomeDe=(k,a)=>'pano_'+k+(a&&AMB[k].ab?'_ligado':'');
-function vai(k,ab=aberto){const q=++pedido,novo=k!==onde||!bola.visible;diz('Carregando '+AMB[k].n+'…');
-  pega(nomeDe(k,ab)).then(x=>{if(q!==pedido)return;foto(-1);onde=k;aberto=ab;bola.material.map=x;bola.material.needsUpdate=true;bola.visible=true;if(novo){lon=AMB[k].olha;lat=AMB[k].alt||-10}
-    const I=$('irs');I.textContent='';for(const[d,t,px,py,z]of AMB[k].ir){const b=document.createElement('button');b.className='ir';b.textContent=t+' ›';b.d=[px-AMB[k].p[0],py-AMB[k].p[1],z-150];b.onclick=()=>vai(d);I.append(b)}
-    for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.k===k);$('abrir').hidden=!AMB[k].ab;$('abrir').setAttribute('aria-pressed',ab);$('abrir').textContent=ab?'Fechar e desligar':'Abrir e ligar';diz('');des();
-    if(AMB[k].ab)pega(nomeDe(k,!ab)).catch(()=>{})},()=>{if(q===pedido)diz('Não consegui carregar. Confira a internet e toque de novo.')})}
-function foto(i){const on=i>=0;fi=i;for(const e of['foto','ant','prox'])$(e).hidden=!on;$('irs').hidden=on;$('fotos').setAttribute('aria-pressed',on);if(!on)return;pedido++;$('abrir').hidden=true;for(const b of $('vistas').children)b.setAttribute('aria-pressed','false');const[f,t]=FT[i];diz('Carregando…');const im=$('foto');im.onload=()=>{if(fi===i)diz(`${t} · ${i+1} de ${FT.length}`)};im.onerror=()=>{if(fi===i)diz('Não consegui carregar a foto. Confira a internet.')};im.alt=t;im.src='img/'+f+'.jpg'}
-const passa=d=>foto((fi+d+FT.length)%FT.length);$('ant').onclick=()=>passa(-1);$('prox').onclick=()=>passa(1);$('fotos').onclick=()=>fi<0?foto(0):vai(onde);$('abrir').onclick=()=>vai(onde,!aberto);
-for(const k in AMB){const b=document.createElement('button');b.textContent=AMB[k].n;b.dataset.k=k;b.onclick=()=>vai(k);$('vistas').append(b)}
-const pt=new Map();let pin=0;const dist=()=>{const[a,b]=[...pt.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},zoom=d=>{cam.fov=Math.max(30,Math.min(95,cam.fov+d));cam.updateProjectionMatrix();des()};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2)pin=dist()};
-cv.onpointermove=e=>{const p=pt.get(e.pointerId);if(!p)return;const k=cam.fov/cv.clientHeight;if(pt.size===1){lon-=(e.clientX-p[0])*k;lat+=(e.clientY-p[1])*k}pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size===2){const d=dist();zoom((pin-d)*.15);pin=d}des()};
-cv.onpointerup=cv.onpointercancel=e=>pt.delete(e.pointerId);cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY*.04)},{passive:false});
-addEventListener('keydown',e=>{if(fi>=0){if(e.key==='ArrowLeft')passa(-1);if(e.key==='ArrowRight')passa(1);if(e.key==='Escape')vai(onde);return}const k={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(k){lon+=k[0];lat+=k[1];des()}});
-new ResizeObserver(()=>{const r=cv.parentNode.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();des()}).observe(cv.parentNode);
-{let d=document;try{if(parent.document)d=parent.document}catch(e){}const t=()=>{$('tela').textContent=d.fullscreenElement?'Sair da tela cheia':'Tela cheia'};d.addEventListener('fullscreenchange',t);addEventListener('pagehide',()=>d.removeEventListener('fullscreenchange',t));t();
-$('tela').onclick=()=>{try{d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}}
-vai('sala');
-</script></body></html>
+<title>Nosso apartamento</title>
+<meta name="claude:search" content="Apartamento 403 em 3D com visual realista feito no Blender: sala, cozinha, quarto e banheiro, com portas, gavetas, fogo, água, LED, projetor, chuveiro e descarga que funcionam com um clique.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="planejados.css?v=550ba0a1"><style>#espera{position:absolute;inset:0;z-index:4;margin:0;display:grid;place-items:center;background:#e9eeea;font-weight:800;font-size:20px;color:#0a6b3b}</style></head><body>
+<h1 class="so-leitor">Nosso apartamento</h1><main><canvas id="c" aria-label="Nosso apartamento em 3D"></canvas><p id="load" style="position:absolute;inset:45% 0 auto;text-align:center">Montando o 3D…</p><p id="espera" role="status">Carregando o apartamento…</p></main>
+<div class="bar t"><nav aria-label="Apartamento"><a href="realista.html?v=550ba0a1" aria-current="page">Nosso apartamento</a></nav><button id="abre" aria-pressed="false">Peças</button><button id="tudo">Abrir tudo</button><button id="nada">Fechar tudo</button><button id="cam" hidden aria-pressed="false">Caminho</button><button id="med" aria-pressed="false">Medidas</button><button id="tela">Tela cheia</button></div>
+<div id="dica" role="status"></div><div class="bar b" id="vistas"></div>
+<aside aria-label="Opções e módulos"><button id="fecha">Minimizar ›</button><h2>Cada módulo</h2><p class="mut">Largura × altura × profundidade, em cm. Clique para abrir.</p><div id="lista"></div></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>window.AMBIENTE='geral';window.VISTA='sala'</script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script><script src="ambientes.js?v=550ba0a1"></script><script>/* vistas de dentro: posição, para onde olha, lente, e 1 = fica parado no cômodo */
+AMB.geral.vistas=[['sala','Sala',[225,600,152],[110,300,100],'',72,1],['entrada','Sapateira',[245,440,150],[30,505,45],'',66,1],['cozinha','Cozinha',[222,196,155],[120,70,104],'',76,1],['fogao','Fogão e pia',[163,130,160],[112,40,95],'',74,1],['quarto1','Quarto',[394,243,158],[478,95,90],'',80,1],['cama','Projetor',[473,70,128],[478,255,138],'',74,1],['banho','Banheiro',[400,350,158],[480,278,98],'',84,1],['vaso','Vaso',[452,362,150],[491,300,42],'',66,1],['box','Chuveiro',[428,352,138],[556,300,150],'',86,1],['quarto2','Quarto 2',[330,420,155],[500,560,70],'',78,1],['geral','Visto de cima',[300,690,1120],[300,325,30]]];
+AMB.geral.opcoes=[];   // aqui vale só a montagem escolhida: as peças do Blender foram feitas para ela
+AMB.geral.dica='Arraste para olhar em volta, clique no chão para andar e clique nas coisas para abrir e ligar.'</script><script src="planejados.js?v=550ba0a1"></script><script src="blender.js?v=550ba0a1"></script></body></html>
