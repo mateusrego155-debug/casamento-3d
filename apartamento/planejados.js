@@ -121,7 +121,7 @@ function tam(){const r=cv.parentNode.getBoundingClientRect();R.setSize(r.width,r
 new ResizeObserver(tam).observe(cv.parentNode);
 const ct=pw(...A.centro);sol.position.set(ct.x+1.6,5.5,ct.z+2.6);sol.target.position.copy(ct);const sb=A.sombra||3;sol.shadow.mapSize.set(...(A.sombra?[2048,2048]:[1024,1024]));Object.assign(sol.shadow.camera,{left:-sb,right:sb,top:sb,bottom:-sb,near:.5,far:14});
 pinta(A.cores);
-monta();tam();ver('geral',true);diz(A.dica);$('load').remove();
+monta();tam();ver(VISTA,true);diz(A.dica);$('load').remove();
 document.fonts&&document.fonts.ready.then(()=>{const c=cotas;if(c)monta()});
 let ult=performance.now();(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-ult)/1000||0);ult=t;
   if(voo){voo.t=Math.min(1,voo.t+dt/.8);const s=1-Math.pow(1-voo.t,3);cam.position.lerpVectors(voo.p0,voo.p,s);ctl.target.lerpVectors(voo.a0,voo.a,s);if(voo.t===1)voo=null;NR()}

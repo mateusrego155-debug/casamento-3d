@@ -132,7 +132,7 @@ AMB.sala={moveis(){
 /* projeto inteiro: casca do 403 + os mesmos móveis das páginas de cozinha e quarto */
 AMB.geral={dica:'O projeto inteiro. Arraste para girar, role para chegar perto e clique nas portas e gavetas.',centro:[300,322,60],sombra:4.8,esc:2,
  opcoes:AMB.cozinha.opcoes.map(o=>({...o,vista:'cozinha'})),caminho:AMB.cozinha.caminho,
- vistas:[['geral','Projeto todo',[300,735,1010],[300,332,75]],['cozinha','Cozinha',[215,345,275],[135,95,85],'',62],['sala','Sala',[190,790,560],[150,420,30],'',56],['entrada','Entrada',[262,425,165],[22,520,52],'',66],['quarto1','Quarto 1',[430,300,560],[440,128,30],'',50],['banho','Banheiro',[488,420,560],[489,322,40],'',40],['quarto2','Quarto 2',[440,760,520],[440,505,20],'',50],['cima','De cima',[300,324,1330],[300,323,0]]],
+ vistas:[['geral','Projeto todo',[300,735,1010],[300,332,75]],['cozinha','Cozinha',[215,345,275],[135,95,85],'',62],['sala','Sala',[190,790,560],[150,420,30],'',56],['entrada','Sapateira',[262,425,165],[22,520,52],'',66],['quarto1','Quarto 1',[430,300,560],[440,128,30],'',50],['banho','Banheiro',[488,420,560],[489,322,40],'',40],['quarto2','Quarto 2',[440,760,520],[440,505,20],'',50],['cima','De cima',[300,324,1330],[300,323,0]]],
  cotas:()=>[[[14,420,3],[278,420,3],'270'],[[240,226,3],[240,634,3],'410'],[[12,140,3],[278,140,3],'270'],[[292,240,3],[588,240,3],'300'],[[574,12,3],[574,254,3],'245'],[[392,372,3],[588,372,3],'200'],[[292,600,3],[588,600,3],'300'],[[310,397,3],[310,634,3],'240'],[[52,418,50],[52,538,50],'banco 120']],
  monta(c){
   W(root,5,5,595,640,-3,-.1,C.lam);W(root,10,10,280,222,-.1,.1,C.piso);W(root,390,265,590,385,-.1,.1,C.piso);
